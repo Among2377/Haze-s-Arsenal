@@ -7,16 +7,20 @@ loads and gives your weapons its firing, reloading, aiming, HUD, perk and mercha
 
 ## The idea: every gun has a base
 
-A pack gun names one core gun as its **base**. Everything you do not describe (animations, timing, sounds, recoil, distance falloff)
-comes from the base. A first version of a gun is therefore a weapon record and one `GUN` line. You then add records for what differs.
+A pack gun names one core gun as its **base**. Values you do not describe (timing, sounds, recoil, distance falloff) come from the
+base. A weapon record and one `GUN` line are enough to register a gun; you then add records for what differs.
+
+**Animations are the exception in version 1.2.1.** The Open Animation Replacer sets of the core guns are tied to those guns, so an
+added gun does not get the reload, aiming and holding animations of its base. Your pack needs its own sets for the weapon (step 3).
+The same is true for a gun changed with `REPLACE`.
 
 ## 1. Make the plugin
 
 1. In xEdit or the Creation Kit, make a plugin with `Haze_Arsenal.esp` as a master.
 2. Copy the weapon record of the base gun into it **as a new record**, and copy its first-person `STAT` (the `WNAM` field) too if you
    use another model.
-3. Change the editor ID, name, damage, weight and model. Keep the crossbow weapon type and the keywords copied from the base: they
-   select the animation set, and a different weapon type is refused.
+3. Change the editor ID, name, damage, weight and model. Keep the crossbow weapon type (another type is
+   refused) and the keywords copied from the base: perks, ammunition checks and shared animation sets read them.
 
 Use your own model or one you have permission for. To reuse a core model, point at its path; do not copy the file into your mod.
 
@@ -66,7 +70,11 @@ Damage comes from the weapon record, not from this file.
 
 `REPLACE` gives a core gun a new model instead of adding a gun. Your plugin must then hold the winning override of that weapon.
 
-Your own animations are Open Animation Replacer sets with conditions on your weapon form.
+Animations are Open Animation Replacer sets of your own, for first and third person, with an `IsEquipped` condition on your weapon
+form. Use animations you made or have permission for.
+
+Without a `CHAMBER` line a pack gun always plays the full reload. For the shorter reload with a round in the chamber, add `CHAMBER` and
+the two `CLIP` lines, and a set for each clip.
 
 ## 4. Check it
 
