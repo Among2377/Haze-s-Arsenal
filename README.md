@@ -3,7 +3,7 @@
 Source code and modding documentation of **Haze's Arsenal**, a modern firearms mod for Skyrim Special Edition / Anniversary Edition.
 This repository matches version **1.2.1**. [한국어 안내](README_KO.md)
 
-The mod itself (plugins, models, textures, sounds, animations, installer) is on Nexus Mods. This repository has no game assets and
+The mod itself (plugins, models, textures, sounds, animations, installer) is on [Nexus Mods](https://www.nexusmods.com/skyrimspecialedition/mods/197797). This repository has no game assets and
 is not an installable mod.
 
 ## I want to...
