@@ -1,0 +1,640 @@
+{
+  "schema": "haze-web-text-en-1",
+  "note": "PrismaUI views. Each file lists exact Korean source fragments and their English replacements, applied in order (longer fragments first). Every fragment must still exist in the current Korean file, and no Hangul may remain afterwards. DOM ids, classes, bridge callbacks, payload keys and numbers are never part of a fragment's change. Strings the DLL sends (part names, stats rows, reasons) are translated by HazeText.txt / HazeWeaponMods.txt instead.",
+  "files": [
+    {
+      "source": "ads_hud/PrismaUI/views/HazeActionHUD/index.html",
+      "module": "00 Core",
+      "dest": "PrismaUI/views/HazeActionHUD/index.html",
+      "pairs": [
+        [
+          "<html lang=\"ko\">",
+          "<html lang=\"en\">"
+        ],
+        [
+          "Haze 진행 게이지",
+          "Haze progress gauge"
+        ],
+        [
+          "장전·볼트 진행 상태",
+          "Reload and bolt progress"
+        ],
+        [
+          "aria-label=\"조준점\"",
+          "aria-label=\"Crosshair\""
+        ]
+      ]
+    },
+    {
+      "source": "ads_hud/PrismaUI/views/HazeCrosshair/index.html",
+      "module": "00 Core",
+      "dest": "PrismaUI/views/HazeCrosshair/index.html",
+      "pairs": [
+        [
+          "<html lang=\"ko\">",
+          "<html lang=\"en\">"
+        ],
+        [
+          "Haze 중앙 조준점",
+          "Haze center crosshair"
+        ],
+        [
+          "aria-label=\"조준점\"",
+          "aria-label=\"Crosshair\""
+        ]
+      ]
+    },
+    {
+      "source": "ads_hud/PrismaUI/views/HazeHitMarker/index.html",
+      "module": "00 Core",
+      "dest": "PrismaUI/views/HazeHitMarker/index.html",
+      "pairs": [
+        [
+          "<html lang=\"ko\">",
+          "<html lang=\"en\">"
+        ],
+        [
+          "Haze 히트마커",
+          "Haze hit marker"
+        ]
+      ]
+    },
+    {
+      "source": "weapon_mods/PrismaUI/views/HazeModWorkbench/index.html",
+      "module": "00 Core",
+      "dest": "PrismaUI/views/HazeModWorkbench/index.html",
+      "pairs": [
+        [
+          "Haze 총기 개조",
+          "Haze Weapon Modification"
+        ],
+        [
+          ">총기를 선택하세요<span",
+          ">Select a gun<span"
+        ],
+        [
+          "aria-label=\"닫기\"",
+          "aria-label=\"Close\""
+        ],
+        [
+          "aria-label=\"총기 사양\"",
+          "aria-label=\"Weapon stats\""
+        ],
+        [
+          "<h3 id=\"stats-class\">총기 사양</h3>",
+          "<h3 id=\"stats-class\">Weapon stats</h3>"
+        ],
+        [
+          "<h4>적용 중인 추가 효과</h4>",
+          "<h4>Additional effects</h4>"
+        ],
+        [
+          "부위 개조 키트 1개로 그 부위의 부품 하나를 장착합니다. 부품을 끌어서 칸에 놓거나 두 번 클릭하면 장착합니다.",
+          "One slot mod kit installs one part in that slot. Drag a part onto a slot or double-click it to install."
+        ],
+        [
+          "칸을 두 번 클릭하면 해제합니다(키트는 돌려받습니다).",
+          "Double-click a slot to remove its part (the kit comes back)."
+        ],
+        [
+          "헤이즈 상인에게서 부위별 개조 키트를 사세요",
+          "Buy mod kits for each slot from the Haze merchant"
+        ],
+        [
+          "장착할 수 있는 부품이 없습니다",
+          "No parts can be installed"
+        ],
+        [
+          "<h2>장착할 부품</h2>",
+          "<h2>Parts to install</h2>"
+        ],
+        [
+          "<button id=\"reset-mods\" type=\"button\" class=\"hidden\">개조 초기화</button>",
+          "<button id=\"reset-mods\" type=\"button\" class=\"hidden\">Reset mods</button>"
+        ],
+        [
+          "<h3 id=\"confirm-title\">개조 초기화</h3>",
+          "<h3 id=\"confirm-title\">Reset modifications</h3>"
+        ],
+        [
+          "<p>장착된 부품을 모두 해제하고 총을 기본 상태로 되돌립니다.</p>",
+          "<p>Removes every installed part and returns the gun to its base state.</p>"
+        ],
+        [
+          "<p class=\"sub\">본편 부품은 부품 아이템으로, 키트를 쓴 자리는 키트로 돌려받습니다(무료 자리는 돌려받는 것이 없습니다). 도색·리시버·사격 방식과 레이저·라이트·접이·조준경 설정도 기본으로 돌아갑니다. 강화 단계는 유지되며, 장전된 탄은 비워집니다.</p>",
+          "<p class=\"sub\">Core parts come back as part items and kit-paid slots return their kit (free slots return nothing). Finish, receiver, fire mode and the laser, light, fold and sight settings also go back to default. The upgrade tier is kept; the loaded rounds are emptied.</p>"
+        ],
+        [
+          "<button id=\"confirm-yes\" type=\"button\">초기화</button><button id=\"confirm-no\" type=\"button\">취소</button>",
+          "<button id=\"confirm-yes\" type=\"button\">Reset</button><button id=\"confirm-no\" type=\"button\">Cancel</button>"
+        ]
+      ]
+    },
+    {
+      "source": "ied_patch_0995/package/개인설정_보존_통합.html",
+      "module": "41 IED",
+      "dest": "개인설정_보존_통합.html",
+      "pairs": [
+        [
+          "<title>Haze IED 개인 설정 통합</title>",
+          "<title>Haze IED personal settings merge</title>"
+        ],
+        [
+          "<h1>Haze IED — 개인 설정 보존 통합</h1>",
+          "<h1>Haze IED — merge into your personal settings</h1>"
+        ],
+        [
+          "<p>IED의 Import/Export에서 현재 설정 전체를 먼저 Export하세요. 그 JSON을 아래에 선택하면 기존 설정에 Haze 총기 45종의 표시·수납 조건만 합친 파일을 내려받습니다. 신규 권총과 매그넘도 기존 권총과 같은 오른쪽 다리 위치를 사용합니다. 인터넷 전송은 없습니다.</p>",
+          "<p>First Export your complete current settings from IED's Import/Export. Select that JSON below to download a file that merges only the display and holster rules of the 45 Haze guns into your existing settings. New pistols and the magnum use the same right-thigh position as the other pistols. Nothing is sent over the internet.</p>"
+        ],
+        [
+          ">Haze 통합 파일 저장</button>",
+          ">Save Haze merged file</button>"
+        ],
+        [
+          "<p>내려받은 파일을 이 모드의 SKSE/Plugins/IED/Exports에 넣은 후 게임의 Import/Export에서 한 번 Import하세요. 전체 범주를 포함해야 저장한 개인 설정도 유지됩니다.</p>",
+          "<p>Put the downloaded file in SKSE/Plugins/IED/Exports of this mod, then Import it once from Import/Export in the game. Include every category so your saved personal settings are kept.</p>"
+        ],
+        [
+          "'전체 IED Export JSON을 선택하세요. 개별 Custom 프로필은 지원하지 않습니다.'",
+          "'Select a complete IED Export JSON. Individual Custom profiles are not supported.'"
+        ],
+        [
+          "'준비 완료: 다른 개인 설정을 유지하고 Haze 표시 항목을 통합했습니다.'",
+          "'Ready: Haze display entries merged; your other personal settings are kept.'"
+        ],
+        [
+          "<h2>적용 전에 확인</h2>",
+          "<h2>Before applying</h2>"
+        ],
+        [
+          "<p>이 도구는 현재 설정의 복사본에 Haze 소유 표시 항목, 석궁·탄약 슬롯의 Haze 조건, 활·석궁 수납 노드의 Haze 조건과 전용 변수를 교체합니다. 검·방패 등 다른 슬롯, 다른 모드의 표시 조건, NPC·종족·개체별 설정은 유지합니다. Haze 항목 자체의 기존 사용자 수정은 새 Haze 기준으로 교체합니다.</p>",
+          "<p>In a copy of your current settings, this tool replaces the Haze-owned display entries, the Haze conditions of the crossbow and ammo slots, the Haze conditions of the bow/crossbow holster nodes and the Haze variables. Other slots such as swords and shields, other mods' display conditions and NPC, race and per-object settings are kept. Your own earlier edits of the Haze entries themselves are replaced by the new Haze baseline.</p>"
+        ],
+        [
+          "<p>모드에 기본 포함된 Haze_Arsenal_AllInOne.json 전체 파일을 그대로 Import하면 다른 IED 개인 설정도 바뀔 수 있습니다. 기존 설정을 유지하려면 반드시 현재 게임에서 전체 Export한 파일을 이 도구에 넣어 새 통합 파일을 만든 뒤 그 통합 파일을 Import하세요. 파일 설치만으로 기존 세이브의 IED 설정이 자동 갱신되지는 않습니다.</p>",
+          "<p>Importing the bundled Haze_Arsenal_AllInOne.json as a whole can change your other IED personal settings too. To keep your settings, always build a new merged file from a complete Export of your current game with this tool, then Import that merged file. Installing files alone does not update the IED settings of an existing save.</p>"
+        ],
+        [
+          "<p>개체별 설정이 플레이어 기본 설정보다 우선하는 경우에는 기존 개체별 Haze 수납 설정이 계속 적용될 수 있습니다. 이 도구는 사용자 개체별 설정을 자동 삭제하거나 변경하지 않습니다. 적용 전 Export한 원본을 보관하면 되돌릴 수 있습니다.</p>",
+          "<p>Where per-object settings take priority over the player defaults, your earlier per-object Haze holster settings can still apply. This tool never deletes or changes your per-object settings automatically. Keep the original Export from before applying so you can revert.</p>"
+        ]
+      ]
+    },
+    {
+      "source": "ads_hud/PrismaUI/views/UFGHUD/hud.js",
+      "module": "00 Core",
+      "dest": "PrismaUI/views/UFGHUD/hud.js",
+      "pairs": [
+        [
+          "'탄종 불일치'",
+          "'Wrong Ammo'"
+        ],
+        [
+          "'탄약 없음'",
+          "'No Ammo'"
+        ],
+        [
+          "'작동 중지'",
+          "'Malfunction'"
+        ],
+        [
+          ":'일반탄';",
+          ":'Standard';"
+        ]
+      ]
+    },
+    {
+      "source": "ads_hud/PrismaUI/views/UFGHUD/index.html",
+      "module": "00 Core",
+      "dest": "PrismaUI/views/UFGHUD/index.html",
+      "pairs": [
+        [
+          "aria-label=\"탄약 상태\"",
+          "aria-label=\"Ammo status\""
+        ],
+        [
+          "aria-label=\"명중 알림\"",
+          "aria-label=\"Hit notices\""
+        ],
+        [
+          ">치명타!<",
+          ">Critical!<"
+        ],
+        [
+          ">헤드샷!<",
+          ">Headshot!<"
+        ],
+        [
+          ">일반탄<",
+          ">Standard<"
+        ]
+      ]
+    },
+    {
+      "source": "marksmanship_hud/PrismaUI/views/HazeMarksmanship/index.html",
+      "module": "20 Marksmanship",
+      "dest": "PrismaUI/views/HazeMarksmanship/index.html",
+      "pairs": [
+        [
+          "<html lang=\"ko\">",
+          "<html lang=\"en\">"
+        ],
+        [
+          "Haze 사격술",
+          "Haze Marksmanship"
+        ],
+        [
+          "aria-label=\"커튼콜 잔여 탄환\"",
+          "aria-label=\"Curtain Call rounds left\""
+        ],
+        [
+          "<span id=\"curtain-name\">커튼콜</span>",
+          "<span id=\"curtain-name\">Curtain Call</span>"
+        ],
+        [
+          "<span>남은 시간</span>",
+          "<span>Time left</span>"
+        ],
+        [
+          "0.0초",
+          "0.0s"
+        ],
+        [
+          "aria-label=\"과열 지속시간\"",
+          "aria-label=\"Overheat duration\""
+        ],
+        [
+          "<span>과열</span>",
+          "<span>Overheat</span>"
+        ],
+        [
+          "aria-label=\"데드 아이 활성 상태\"",
+          "aria-label=\"Dead Eye active\""
+        ],
+        [
+          "aria-label=\"데드 아이 차징\"",
+          "aria-label=\"Dead Eye charge\""
+        ],
+        [
+          "<span>데드 아이</span>",
+          "<span>Dead Eye</span>"
+        ],
+        [
+          "<span>충전</span>",
+          "<span>Charge</span>"
+        ],
+        [
+          "정조준을 2초 유지해 충전",
+          "Hold ADS for 2 s to charge"
+        ]
+      ]
+    },
+    {
+      "source": "marksmanship_hud/PrismaUI/views/HazeMarksmanship/skill.js",
+      "module": "20 Marksmanship",
+      "dest": "PrismaUI/views/HazeMarksmanship/skill.js",
+      "pairs": [
+        [
+          "'정조준을 해제해 발사'",
+          "'Release ADS to fire'"
+        ],
+        [
+          "'정조준 유지'",
+          "'Keep aiming'"
+        ],
+        [
+          "'정조준을 2초 유지해 충전'",
+          "'Hold ADS for 2 s to charge'"
+        ],
+        [
+          "'커튼콜 · 피날레'",
+          "'Curtain Call - Finale'"
+        ],
+        [
+          "'커튼콜'",
+          "'Curtain Call'"
+        ],
+        [
+          "${seconds.toFixed(1)}초`",
+          "${seconds.toFixed(1)}s`"
+        ]
+      ]
+    },
+    {
+      "source": "weapon_mods/PrismaUI/views/HazeModWorkbench/view.js",
+      "module": "00 Core",
+      "dest": "PrismaUI/views/HazeModWorkbench/view.js",
+      "pairs": [
+        [
+          "const SLOTS={mount:'마운트',muzzle:'총구',barrel:'배럴',magazine:'탄창',stock:'개머리판'};",
+          "const SLOTS={mount:'Mount',muzzle:'Muzzle',barrel:'Barrel',magazine:'Magazine',stock:'Stock'};"
+        ],
+        [
+          "const CLASS=['돌격소총','기관단총','권총','지정사수소총','저격소총','샷건'];",
+          "const CLASS=['Assault Rifle','SMG','Pistol','DMR','Sniper Rifle','Shotgun'];"
+        ],
+        [
+          "text(g?g.name:'총기를 선택하세요')",
+          "text(g?g.name:'Select a gun')"
+        ],
+        [
+          "(두 번 클릭: 해제)",
+          "(double-click: remove)"
+        ],
+        [
+          "' — 비어 있음'",
+          "' — empty'"
+        ],
+        [
+          "'이 총기에는 해당 개조가 없습니다'",
+          "'This gun has no such modification'"
+        ],
+        [
+          "detail('총기를 선택하세요','총기 이름을 클릭하면 인벤토리의 헤이즈 총기 목록이 나옵니다')",
+          "detail('Select a gun','Click the gun name to list the Haze guns in your inventory')"
+        ],
+        [
+          "'권총 · 리볼버'",
+          "'Pistol - Revolver'"
+        ],
+        [
+          "'권총 · 탄창식'",
+          "'Pistol - Magazine'"
+        ],
+        [
+          "'총기 사양'",
+          "'Weapon stats'"
+        ],
+        [
+          "적용 중인 추가 효과가 없습니다",
+          "No additional effects"
+        ],
+        [
+          "(t.why||'강화 불가')",
+          "(t.why||'Cannot upgrade')"
+        ],
+        [
+          "('T'+t.next+' 총기 개량 키트')",
+          "('T'+t.next+' Weapon Upgrade Kit')"
+        ],
+        [
+          "b.textContent='강화 T'+t.current+' → T'+t.next+' · '+kitName+' '+required+'개';",
+          "b.textContent='Upgrade T'+t.current+' → T'+t.next+' · '+kitName+' x'+required;"
+        ],
+        [
+          "c.text||'변경'",
+          "c.text||'Change'"
+        ],
+        [
+          "'필요: '+kitName+' '+required+'개 · 보유 '+(Number(kit.count)||0)+'개'",
+          "'Requires: '+kitName+' x'+required+' · owned '+(Number(kit.count)||0)"
+        ],
+        [
+          "detail('강화 T'+t.current+' → T'+t.next,'필요: '+kitName+' '+required+'개 · '+(changes||'변화 없음')+(t.can?'':' · '+t.why)+' · 개조 부품은 유지, 강화 후 장탄 0');",
+          "detail('Upgrade T'+t.current+' → T'+t.next,'Requires: '+kitName+' x'+required+' · '+(changes||'No change')+(t.can?'':' · '+t.why)+' · parts are kept; the magazine is empty after the upgrade');"
+        ],
+        [
+          "toast(SLOTS[d.part.slot]+' 부품입니다')",
+          "toast(SLOTS[d.part.slot]+' part')"
+        ],
+        [
+          "toast(t.why||'강화할 수 없습니다')",
+          "toast(t.why||'Cannot upgrade')"
+        ],
+        [
+          "{label:'피해 (레벨 성장)',",
+          "{label:'Damage (level growth)',"
+        ],
+        [
+          "{label:'일반 퍼짐 · 기본 / 최대',",
+          "{label:'Hip spread - base / max',"
+        ],
+        [
+          "{label:'정조준 퍼짐 · 기본 / 최대',",
+          "{label:'ADS spread - base / max',"
+        ],
+        [
+          "{label:'이동 속도 · 일반 / 정조준',",
+          "{label:'Movement speed - hip / ADS',"
+        ],
+        [
+          "{label:'발당 누적 퍼짐',",
+          "{label:'Spread per shot',"
+        ],
+        [
+          "{label:'일반 퍼짐 최대',",
+          "{label:'Hip spread max',"
+        ],
+        [
+          "{label:'퍼짐 회복',value:'0.4°/초',",
+          "{label:'Spread recovery',value:'0.4°/s',"
+        ],
+        [
+          "{label:'정조준 확대',value:'1.5배',",
+          "{label:'ADS zoom',value:'1.5x',"
+        ],
+        [
+          "{label:'장탄수',value:'23발',",
+          "{label:'Magazine',value:'23 rds',"
+        ],
+        [
+          "{label:'장탄수',",
+          "{label:'Magazine',"
+        ],
+        [
+          "{label:'이동 속도',",
+          "{label:'Movement speed',"
+        ],
+        [
+          "{label:'기본 탄퍼짐',",
+          "{label:'Base spread',"
+        ],
+        [
+          "{label:'최대 탄퍼짐',",
+          "{label:'Max spread',"
+        ],
+        [
+          "{label:'반동',",
+          "{label:'Recoil',"
+        ],
+        [
+          "{label:'피해',",
+          "{label:'Damage',"
+        ],
+        [
+          "source:'강화 T2 → T3'",
+          "source:'Upgrade T2 → T3'"
+        ],
+        [
+          "source:'대용량 탄창'",
+          "source:'Extended Magazine'"
+        ],
+        [
+          "source:'퍽 · 총기 숙련'",
+          "source:'Perk - Gun Mastery'"
+        ],
+        [
+          "note:'서서 정지한 상태 · 상시 효과만 반영. 괄호 안은 개조 부품·강화·상시 퍽이 없는 기본값 대비 변화량입니다. (브라우저 미리보기 예시 값)'",
+          "note:'Standing still; constant effects only. Values in parentheses are the change from the base gun without parts, upgrades or constant perks. (browser preview sample values)'"
+        ],
+        [
+          "name:'T3 총기 개량 키트'",
+          "name:'T3 Weapon Upgrade Kit'"
+        ],
+        [
+          "name:'대용량 탄창(AR)',desc:'장탄수 증가, 기동성 감소'",
+          "name:'Extended Magazine (AR)',desc:'More capacity, less mobility'"
+        ],
+        [
+          "name:'전술 개머리판',desc:'반동 및 정조준 탄퍼짐 감소, 기동성 감소'",
+          "name:'Tactical Stock',desc:'Less recoil and ADS spread, less mobility'"
+        ],
+        [
+          "name:'보정기',slot:'muzzle',count:1,desc:'반동 및 최대 탄퍼짐 감소, 연속 사격 시 탄퍼짐 증가'",
+          "name:'Compensator',slot:'muzzle',count:1,desc:'Less recoil and max spread, more spread in sustained fire'"
+        ],
+        [
+          "name:'샤프 슈터 배럴',slot:'barrel',count:2,desc:'사격 안정성 증가, 데미지 감소'",
+          "name:'Sharpshooter Barrel',slot:'barrel',count:2,desc:'More stability, less damage'"
+        ],
+        [
+          "name:'초크',slot:'muzzle',count:1,desc:'산탄 집중도 증가, 반동 증가',fits:false,why:'이 총기에는 장착할 수 없습니다'",
+          "name:'Choke',slot:'muzzle',count:1,desc:'Tighter pellet pattern, more recoil',fits:false,why:'Cannot be installed on this gun'"
+        ],
+        [
+          "아킴보 · 권총",
+          "Akimbo · Handgun"
+        ],
+        [
+          "장착한 대체 옵션을 두 번 클릭하면 기본으로 돌아갑니다. 유료 자리만 키트를 반환하며, 무료 자리는 재료 이동이 없습니다.",
+          "Double-click an installed alternative to go back to the default. Only paid slots return their kit; free slots move no materials."
+        ],
+        [
+          "왼쪽 옵션을 두 번 클릭하면 선택합니다. ",
+          "Double-click an option on the left to choose it. "
+        ],
+        [
+          "은 원래 구성입니다.",
+          " is the original setup."
+        ],
+        [
+          "'기본 구성 · 제거 불가 · 추가 개조 효과 없음'",
+          "'Default setup · cannot be removed · no extra mod effects'"
+        ],
+        [
+          "'기본으로 복귀 · 추가 개조 효과 없음'",
+          "'Back to default · no extra mod effects'"
+        ],
+        [
+          "'기본 외형 · 추가 개조 효과 없음'",
+          "'Default look · no extra mod effects'"
+        ],
+        [
+          "'무료 전환 · 재료 소모 없음'",
+          "'Free switch · no materials used'"
+        ],
+        [
+          "'\\n(두 번 클릭: 기본으로, 키트 반환)'",
+          "'\\n(double-click: back to default, kit returned)'"
+        ],
+        [
+          "'\\n(두 번 클릭: 해제, 키트 반환)'",
+          "'\\n(double-click: remove, kit returned)'"
+        ],
+        [
+          "'\\n(두 번 클릭: 기본으로)'",
+          "'\\n(double-click: back to default)'"
+        ],
+        [
+          "'클릭해서 외형을 고르세요'",
+          "'Click to choose a look'"
+        ],
+        [
+          "' · 장착 중인 옵션의 '",
+          "' · installed option: '"
+        ],
+        [
+          "' · 재료 소모 없음'",
+          "' · no materials used'"
+        ],
+        [
+          "'함께 쓸 수 없음: '",
+          "'Cannot be used with: '"
+        ],
+        [
+          "미리보기 중: ",
+          "Previewing: "
+        ],
+        [
+          "DEFAULT · 기본",
+          "DEFAULT"
+        ],
+        [
+          "' 1개 반환'",
+          "' x1 returned'"
+        ],
+        [
+          "' 1개'",
+          "' x1'"
+        ],
+        [
+          "' 장착 중'",
+          "' installed'"
+        ],
+        [
+          "'비어 있음'",
+          "'Empty'"
+        ],
+        [
+          "'가 없습니다'",
+          "': none held'"
+        ],
+        [
+          "'필요: '",
+          "'Requires: '"
+        ],
+        [
+          "' 보유'",
+          "' held'"
+        ],
+        [
+          "'의 '",
+          "': '"
+        ],
+        [
+          "'무료'",
+          "'Free'"
+        ],
+        [
+          "'장착'",
+          "'Installed'"
+        ],
+        [
+          "'잠김'",
+          "'Locked'"
+        ],
+        [
+          "'키트'",
+          "'Kit'"
+        ],
+        [
+          "[외형 변화]",
+          "[Look change]"
+        ],
+        [
+          "b.title=r.can?'장착된 부품을 모두 해제하고 기본 상태로 되돌립니다':'이미 기본 상태입니다';",
+          "b.title=r.can?'Remove every installed part and return the gun to its base state':'Already in the default state';"
+        ],
+        [
+          "else toast('이미 기본 상태입니다');",
+          "else toast('Already in the default state');"
+        ],
+        [
+          "detail('개조 초기화',$('reset-mods').title||'')",
+          "detail('Reset modifications',$('reset-mods').title||'')"
+        ]
+      ]
+    }
+  ]
+}

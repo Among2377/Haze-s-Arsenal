@@ -1,0 +1,115 @@
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent;pointer-events:none;user-select:none}
+[hidden]{display:none!important}
+#hud{position:absolute;right:4%;bottom:12%;width:238px;padding:13px 17px 12px;color:#e8e5db;background:rgba(15,18,20,.68);border-left:2px solid #b9ae8a;transform-origin:bottom right;font-family:"Malgun Gothic","Noto Sans KR",sans-serif;text-shadow:0 1px 3px #000}
+/* N2: the name line never wraps. The base name shrinks to 75 % (hud.js) and then ends in an ellipsis;
+   tier / [Mod N] / class tags are separate chips on the next line, each kept whole; the ammo name gives way first. */
+.heading{display:block;font-size:12px;letter-spacing:1.6px;color:#c7c4b8;white-space:nowrap;overflow:hidden}
+#weapon{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tags{display:flex;align-items:center;gap:5px;margin-top:4px;font-size:11px;white-space:nowrap;min-width:0}
+#tags{display:flex;gap:4px;flex:0 0 auto}#tags:empty{display:none}
+.tag{flex:0 0 auto;padding:0 5px;line-height:15px;border:1px solid rgba(185,174,138,.5);border-radius:2px;color:#d9cfa8;letter-spacing:.3px}
+.caliber{margin-left:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;color:#b9ae8a;letter-spacing:1px}
+.rounds{display:flex;align-items:baseline;gap:9px;height:65px;padding-top:2px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#loaded{font-family:Georgia,serif;font-size:51px;font-weight:400;line-height:1.15}.divider{font-size:22px;color:#908e84}#capacity{font-size:24px;color:#bbb9ae}
+.footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center;border-top:1px solid rgba(205,199,176,.19);padding-top:8px;font-size:11px;color:#bab8af;white-space:nowrap}
+#stock{font-weight:400;color:#e2dfd3;margin-left:5px}#status{color:#cabf91}#status:empty{display:none}
+#hud[data-state="1"] #status{font-size:14px;font-weight:700;color:#f0d9a0;background:rgba(170,142,76,.16);padding:3px 6px;border-radius:2px;letter-spacing:.2px}
+#hud[data-state="2"],#hud[data-state="3"],#hud[data-state="4"],#hud[data-state="5"]{border-color:#ca8c70}#hud[data-state="2"] #status,#hud[data-state="3"] #status,#hud[data-state="4"] #status,#hud[data-state="5"] #status{color:#e4aa89}
+#hud[data-state="3"] #status,#hud[data-state="6"] #status{font-size:14px;font-weight:700;color:#f1bd82;background:rgba(170,100,40,.2);padding:3px 6px;border-radius:2px;letter-spacing:.2px}
+#hud[data-state="6"]{border-color:#ca8c70}
+/* Absolute child: follows the ammo card's MCM position/scale without changing
+   its height or pushing the weapon/ammunition rows down. */
+#combatNotice{position:absolute;right:0;bottom:calc(100% + 9px);width:100%;display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-size:16px;line-height:1.3;font-weight:700;letter-spacing:.2px;text-shadow:0 1px 3px #000,0 0 5px #000;overflow-wrap:anywhere}
+#combatNotice span{padding:5px 9px;max-width:100%;background:linear-gradient(90deg,transparent,rgba(15,18,20,.58));border-right:2px solid #c9b577;color:#f4d997}
+#criticalNotice{color:#f3b18f!important;border-color:#ce8b69!important}
+/* Each pistol owns its own magazine; ordinary weapon layout stays unchanged. */
+.akimbo-rounds{height:65px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-variant-numeric:tabular-nums;color:#bbb9ae;font-size:16px}.akimbo-rounds strong{font:32px Georgia,serif;color:#e8e5db;font-weight:400}.akimbo-rounds>span{white-space:nowrap}
+
+/* N2 magazine gauges (hidden unless a style uses them) */
+.mag,.mag-line{display:none}
+.mag i{display:inline-block;flex:0 0 auto;background:currentColor}.mag i.off{opacity:.2}
+.mag-line i{display:block;height:2px;background:currentColor}
+#arc{position:absolute;left:50%;top:50%;width:120px;height:120px;margin:-60px 0 0 -60px;overflow:visible;transform-origin:center}
+#arc line{stroke:#fff;stroke-width:2.2}#arc line.off{stroke:rgba(255,255,255,.22)}
+#arcCount{fill:#fff;font:15px "Malgun Gothic",sans-serif;stroke:rgba(0,0,0,.6);stroke-width:.6;paint-order:stroke}
+
+/* 1 minimal */
+#hud[data-style="1"]{width:210px;padding:0;background:none;border:0;text-align:right;text-shadow:0 1px 2px #000,0 0 3px #000}
+#hud[data-style="1"] .heading{font-size:11px;letter-spacing:1px;color:#d7dadc}
+#hud[data-style="1"] .tags{justify-content:flex-end}#hud[data-style="1"] .caliber{margin-left:0;color:#c3c7ca}
+#hud[data-style="1"] .tag{border-color:rgba(255,255,255,.35);color:#e6e8ea}
+#hud[data-style="1"] .rounds{justify-content:flex-end;height:52px}
+#hud[data-style="1"] #loaded{font:300 42px "Malgun Gothic",sans-serif}#hud[data-style="1"] .divider,#hud[data-style="1"] #capacity{font-size:16px;color:#cfd3d6}
+#hud[data-style="1"] .footer{border:0;padding-top:0;justify-content:flex-end;color:#cfd3d6}
+/* 2 tactical */
+#hud[data-style="2"]{width:256px;padding:10px 12px;color:#c8d6a0;background:rgba(20,24,16,.62);border:1px solid rgba(200,214,160,.45);font-family:Consolas,"Malgun Gothic",monospace}
+#hud[data-style="2"] .heading{color:#c8d6a0;font-size:11px;letter-spacing:1px}
+#hud[data-style="2"] .tag{border-color:rgba(200,214,160,.5);color:#c8d6a0;border-radius:0}#hud[data-style="2"] .caliber{color:#a9b585}
+#hud[data-style="2"] .rounds{height:54px}#hud[data-style="2"] #loaded{font:44px Consolas,monospace}#hud[data-style="2"] .divider{color:#8f9a73}#hud[data-style="2"] #capacity{font-size:18px;color:#8f9a73}
+#hud[data-style="2"] .mag{display:flex;gap:2px;margin-bottom:6px;color:#c8d6a0}#hud[data-style="2"] .mag i{width:5px;height:9px}
+#hud[data-style="2"] .footer{border-color:rgba(200,214,160,.25);color:#c8d6a0}#hud[data-style="2"] #stock{color:#c8d6a0}
+/* 3 Skyrim-style */
+#hud[data-style="3"]{width:250px;padding:0;background:none;border:0;text-align:center;font-family:Georgia,"Malgun Gothic",serif;color:#efe8d6;text-shadow:0 1px 3px #000,0 0 4px #000}
+#hud[data-style="3"] .heading{font-size:13px;letter-spacing:3px;color:#efe8d6}
+#hud[data-style="3"] .tags{justify-content:center}#hud[data-style="3"] .caliber{margin-left:6px;color:#d7cfb9}
+#hud[data-style="3"] .tag{border-color:rgba(239,232,214,.45);color:#efe8d6}
+#hud[data-style="3"] .rounds{justify-content:center;align-items:center;height:50px;gap:7px}
+#hud[data-style="3"] .rounds::before,#hud[data-style="3"] .rounds::after{content:"";flex:1;height:1px;background:#bfb69c}
+#hud[data-style="3"] #loaded{font-size:34px}#hud[data-style="3"] .divider,#hud[data-style="3"] #capacity{font-size:18px;color:#bfb69c}
+#hud[data-style="3"] .footer{border:0;padding-top:0;justify-content:center;color:#d7cfb9}
+/* 4 round pips */
+#hud[data-style="4"]{width:262px;padding:10px 12px;background:rgba(15,18,20,.62);border:0}
+#hud[data-style="4"] .rounds{height:40px}#hud[data-style="4"] #loaded{font-size:30px}#hud[data-style="4"] #capacity{font-size:16px}
+#hud[data-style="4"] .mag{display:flex;gap:2px;margin:2px 0 7px;color:#e8d9a6}#hud[data-style="4"] .mag i{width:5px;height:18px;border-radius:2px 2px 0 0}
+/* 5 crosshair arc: the rounds sit next to the crosshair, the card only names the gun */
+#hud[data-style="5"]{width:220px;padding:0;background:none;border:0;text-align:right;text-shadow:0 1px 2px #000,0 0 3px #000}
+#hud[data-style="5"] .heading{font-size:12px;letter-spacing:1px;color:#d7dadc}#hud[data-style="5"] .tags{justify-content:flex-end}#hud[data-style="5"] .caliber{margin-left:0;color:#c3c7ca}
+#hud[data-style="5"] .tag{border-color:rgba(255,255,255,.35);color:#e6e8ea}
+#hud[data-style="5"] .rounds{justify-content:flex-end;height:34px}#hud[data-style="5"] #loaded{font:300 24px "Malgun Gothic",sans-serif}#hud[data-style="5"] .divider,#hud[data-style="5"] #capacity{font-size:13px;color:#cfd3d6}
+#hud[data-style="5"] .footer{border:0;padding-top:0;justify-content:flex-end;color:#cfd3d6}
+/* 6 slanted panel: only the background leans, text stays upright */
+#hud[data-style="6"]{z-index:0;width:250px;padding:8px 20px 9px;background:none;border:0;color:#fff}
+#hud[data-style="6"]::before{content:"";position:absolute;left:0;top:0;right:0;bottom:0;z-index:-1;background:rgba(12,14,16,.78);border-left:5px solid #e07040;transform:skewX(-12deg)}
+#hud[data-style="6"] .heading{color:#e3a07f;font-size:11px;letter-spacing:1.5px}
+#hud[data-style="6"] .tag{border-color:#e07040;color:#f0b597;border-radius:0}#hud[data-style="6"] .caliber{color:#cfd3d6}
+#hud[data-style="6"] .rounds{height:56px}#hud[data-style="6"] #loaded{font:italic 500 48px "Malgun Gothic",sans-serif}#hud[data-style="6"] #capacity{font-size:16px;color:#cfd3d6}
+#hud[data-style="6"] .footer{border:0;padding-top:0}#hud[data-style="6"] #stock{background:#e07040;color:#160b05;padding:0 6px;text-shadow:none}
+/* 7 hologram */
+#hud[data-style="7"]{width:236px;padding:10px 14px;color:#8fe9ff;background:rgba(10,30,40,.38);border:1px solid rgba(111,227,255,.5);text-shadow:0 0 2px rgba(0,0,0,.8)}
+#hud[data-style="7"] .heading{color:#8fe9ff;font-size:11px;letter-spacing:2px}
+#hud[data-style="7"] .tag{border-color:rgba(111,227,255,.55);color:#8fe9ff;border-radius:0}#hud[data-style="7"] .caliber{color:#7fcfe6}
+#hud[data-style="7"] .rounds{height:56px}#hud[data-style="7"] #loaded{font:200 46px "Malgun Gothic",sans-serif}#hud[data-style="7"] .divider,#hud[data-style="7"] #capacity{font-size:16px;color:#7fcfe6}
+#hud[data-style="7"] .mag-line{display:block;height:2px;margin-bottom:7px;background:rgba(111,227,255,.2);color:#8fe9ff}
+#hud[data-style="7"] .footer{border:0;padding-top:0;color:#8fe9ff;letter-spacing:1px}#hud[data-style="7"] #stock{color:#8fe9ff}
+/* 8 vertical bar */
+#hud[data-style="8"]{width:210px;padding:0 24px 0 0;background:none;border:0;text-align:right;text-shadow:0 1px 2px #000,0 0 3px #000}
+#hud[data-style="8"] .heading{font-size:11px;letter-spacing:1px;color:#d7dadc}#hud[data-style="8"] .tags{justify-content:flex-end}#hud[data-style="8"] .caliber{margin-left:0;color:#c3c7ca}
+#hud[data-style="8"] .tag{border-color:rgba(255,255,255,.35);color:#e6e8ea}
+#hud[data-style="8"] .rounds{justify-content:flex-end;height:50px}#hud[data-style="8"] #loaded{font:500 44px "Malgun Gothic",sans-serif}#hud[data-style="8"] .divider,#hud[data-style="8"] #capacity{font-size:15px;color:#cfd3d6}
+#hud[data-style="8"] .mag{display:flex;flex-direction:column-reverse;gap:1px;position:absolute;right:0;bottom:2px;padding:2px;background:rgba(0,0,0,.4);color:#fff}#hud[data-style="8"] .mag i{width:12px;height:2px}
+#hud[data-style="8"] .footer{border:0;padding-top:0;justify-content:flex-end;color:#cfd3d6}
+/* 9 big outline number */
+#hud[data-style="9"]{width:220px;padding:0;background:none;border:0;text-align:right;text-shadow:0 1px 2px #000,0 0 3px #000}
+#hud[data-style="9"] .heading{font-size:11px;letter-spacing:2px;color:#d7dadc}#hud[data-style="9"] .tags{justify-content:flex-end}#hud[data-style="9"] .caliber{margin-left:0;color:#c3c7ca}
+#hud[data-style="9"] .tag{border-color:rgba(255,255,255,.35);color:#e6e8ea}
+#hud[data-style="9"] .rounds{justify-content:flex-end;height:82px}
+#hud[data-style="9"] #loaded{font:500 76px "Malgun Gothic",sans-serif;line-height:1.05;color:rgba(20,22,24,.45);text-shadow:-2px 0 #fff,2px 0 #fff,0 -2px #fff,0 2px #fff,-1.4px -1.4px #fff,1.4px 1.4px #fff,-1.4px 1.4px #fff,1.4px -1.4px #fff}
+#hud[data-style="9"] .divider,#hud[data-style="9"] #capacity{font-size:15px;color:#cfd3d6}
+#hud[data-style="9"] .footer{border:0;padding-top:0;justify-content:flex-end;color:#cfd3d6;letter-spacing:1px}
+/* 10 retro LCD */
+#hud[data-style="10"]{width:236px;padding:8px 12px;background:#18210f;border:2px solid #3d4a2f;color:#9fe870;font-family:Consolas,"Malgun Gothic",monospace;text-shadow:none}
+#hud[data-style="10"] .heading{color:#9fe870;font-size:11px;letter-spacing:1px}
+#hud[data-style="10"] .tag{border-color:#3d4a2f;color:#9fe870;border-radius:0}#hud[data-style="10"] .caliber{color:#7fc456}
+#hud[data-style="10"] .rounds{position:relative;height:56px;gap:0}
+#hud[data-style="10"] .rounds::before{content:attr(data-ghost);position:absolute;left:0;top:2px;font:46px/1.15 Consolas,monospace;color:rgba(159,232,112,.12);letter-spacing:0}
+#hud[data-style="10"] #loaded,#hud[data-style="10"] .divider,#hud[data-style="10"] #capacity{position:relative;font:46px/1.15 Consolas,monospace;color:#9fe870}
+#hud[data-style="10"] .footer{border-color:#3d4a2f;color:#9fe870}#hud[data-style="10"] #stock{color:#9fe870}
+/* 11 hunter leather */
+#hud[data-style="11"]{width:240px;padding:9px 14px;background:rgba(58,42,30,.84);border:1px solid #8a6a45;color:#efe1c6;font-family:Georgia,"Malgun Gothic",serif}
+#hud[data-style="11"] .heading{color:#d7b98c;letter-spacing:1px}
+#hud[data-style="11"] .tag{border-color:#8a6a45;color:#e6c99c}#hud[data-style="11"] .caliber{color:#d7b98c}
+#hud[data-style="11"] .rounds{height:48px}#hud[data-style="11"] #loaded{font-size:36px}#hud[data-style="11"] .divider,#hud[data-style="11"] #capacity{font-size:15px;color:#d7b98c}
+#hud[data-style="11"] .mag{display:flex;gap:2px;margin-bottom:6px;color:#d7b98c}#hud[data-style="11"] .mag i{width:4px;height:11px;border-radius:2px 2px 0 0}
+/* review C-M4: pips shrink (gap kept) so 40 segments stay inside the card */
+#hud[data-style="2"] .mag,#hud[data-style="4"] .mag,#hud[data-style="11"] .mag{min-width:0;overflow:hidden}#hud[data-style="2"] .mag i,#hud[data-style="4"] .mag i,#hud[data-style="11"] .mag i{flex:0 1 auto;min-width:1px}
+#hud[data-style="11"] .footer{border-color:rgba(138,106,69,.5);color:#d7b98c}#hud[data-style="11"] #stock{color:#efe1c6}

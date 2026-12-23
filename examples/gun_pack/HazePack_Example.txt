@@ -1,0 +1,17 @@
+PACK|haze-gun-pack/v1|Example Pack
+# Two guns that reuse models of Haze's Arsenal. Copy to Data/SKSE/Plugins/HazeArsenal/Guns/<your pack>.txt
+# and point the form IDs at the weapons of your own plugin (see docs/GUN_PACKS.md).
+
+# GUN|plugin|form|base gun|perk class|ammo|mode|capacity|rate (x600 RPM)|semi interval (s)|name
+# 1. A heavy semi-automatic M4A1 (base 0x1000) that counts as a DMR and fires DMR ammunition.
+GUN|HazePack_Example.esp|0x800|0x1000|dmr|3|semi|20|0.4|0.25|Example Marksman Rifle
+STAT|HazePack_Example.esp|0x800|recoil|1.2
+STAT|HazePack_Example.esp|0x800|ads_zoom|1.6
+FALLOFF|HazePack_Example.esp|0x800|150|300|0.6
+SHOP|HazePack_Example.esp|0x800|5000|2|0
+
+# 2. A slow-firing AK47 (base 0x1004), sold from tier 1.
+GUN|HazePack_Example.esp|0x801|0x1004|assault|0|automatic|40|0.7|0|Example Assault Rifle
+SHOP|HazePack_Example.esp|0x801|3500|1|0
+MODS|HazePack_Example.esp|0x801|base
+VISUAL|HazePack_Example.esp|0x801|base

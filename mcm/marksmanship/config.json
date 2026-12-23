@@ -1,0 +1,2592 @@
+{
+  "modName": "Haze_Arsenal",
+  "displayName": "Haze's Arsenal",
+  "minMcmVersion": 13,
+  "pluginRequirements": [
+    "Haze_Arsenal.esp"
+  ],
+  "pages": [
+    {
+      "pageDisplayName": "Haze HUD 설정",
+      "content": [
+        {
+          "type": "header",
+          "text": "일반",
+          "position": 0
+        },
+        {
+          "id": "bEnabled:HUD",
+          "text": "Haze HUD 표시",
+          "type": "toggle",
+          "help": "Haze 모드 시스템의 상태를 표시하는 HUD를 활성화 합니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "position": 2
+        },
+        {
+          "id": "iVisibility:HUD",
+          "type": "enum",
+          "text": "Haze HUD 표시 조건",
+          "help": "기본값 : 총기를 꺼냈을 때입니다. \n장착 중은 납도 상태도 포함합니다. 전투·사격·장전 중은 총기를 꺼낸 상태에서 해당 동작과 종료 후 2초 동안 표시합니다. 메뉴를 열거나 다른 무기를 장착하면 숨깁니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "options": [
+              "총기를 꺼냈을 때",
+              "총기 장착 중",
+              "전투·사격·장전 중"
+            ]
+          },
+          "position": 4
+        },
+        {
+          "id": "bHideVanilla:HUD",
+          "text": "바닐라 화살 수 표시 숨기기",
+          "type": "toggle",
+          "help": "총기 사용 시, 기본 바닐라 환경의 화살 수 표시를 숨깁니다. \nHaze HUD 표시 사용 시에만 작동합니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "position": 6
+        },
+        {
+          "id": "bHeadshotNotice:HUD",
+          "text": "헤드샷 알림 표시",
+          "type": "toggle",
+          "help": "기본 값 : 켜짐\n헤드샷 판정 알림을 Haze HUD 위에 표시합니다.  HUD 표시 설정을 따르며, 부위별 데미지 설정이 켜져 있어야 작동합니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "position": 8
+        },
+        {
+          "id": "bShotgunHeadshotNotice:HUD",
+          "text": "샷건 헤드샷 알림 표시",
+          "type": "toggle",
+          "help": "기본 값 : 켜짐\n헤드샷 판정 알림을 Haze HUD 위에 표시합니다. 샷건 총기의 헤드샷 알림만 HUD 표시 여부를 설정합니다. 부위별 데미지 설정이 켜져 있어야 작동합니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "position": 10
+        },
+        {
+          "id": "bCriticalNotice:HUD",
+          "text": "치명타 알림 표시",
+          "type": "toggle",
+          "help": "기본 값 : 켜짐\n치명타 판정 알림을 Haze HUD 위에 표시합니다. HUD 표시 설정을 따르며, 현재 자체적으로 치명타가 발생은 저격소총의 특전입니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "position": 12
+        },
+        {
+          "type": "header",
+          "text": "HUD 조정",
+          "position": 1
+        },
+        {
+          "id": "fRight:HUD",
+          "text": "오른쪽 가장자리와의 거리 (%)",
+          "type": "slider",
+          "help": "오른쪽 가장자리와의 거리 (%)",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 70,
+            "step": 1,
+            "formatString": "{2}"
+          },
+          "position": 3
+        },
+        {
+          "id": "fBottom:HUD",
+          "text": "아래쪽 가장자리와의 거리 (%)",
+          "type": "slider",
+          "help": "아래쪽 가장자리와의 거리 (%)",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 70,
+            "step": 1,
+            "formatString": "{2}"
+          },
+          "position": 5
+        },
+        {
+          "id": "fScale:HUD",
+          "text": "Haze HUD 크기",
+          "type": "slider",
+          "help": "HUD 크기를 조절합니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0.6,
+            "max": 1.8,
+            "step": 0.05,
+            "formatString": "{2}"
+          },
+          "position": 7
+        },
+        {
+          "id": "fOpacity:HUD",
+          "text": "Haze HUD 불투명도",
+          "type": "slider",
+          "help": "Haze HUD의 불투명도를 조절합니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0.2,
+            "max": 1,
+            "step": 0.05,
+            "formatString": "{2}"
+          },
+          "position": 9
+        },
+        {
+          "type": "header",
+          "text": "인디케이터",
+          "position": 11
+        },
+        {
+          "id": "iReloadStyle:ActionHUD",
+          "type": "enum",
+          "text": "장전 진행 게이지",
+          "help": "장전 동작의 진행도를 원형 게이지로 표현합니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "options": [
+              "선택 안함",
+              "R-A: 얇은 원",
+              "R-B: 분할 원",
+              "R-C: 이중 원"
+            ]
+          },
+          "position": 13
+        },
+        {
+          "id": "iCycleStyle:ActionHUD",
+          "type": "enum",
+          "text": "볼트/펌프 조작 진행 게이지",
+          "help": "볼트 및 펌프 동작의 진행도를 원형 게이지로 표현합니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "options": [
+              "선택 안함",
+              "R-A: 얇은 원",
+              "R-B: 분할 원",
+              "R-C: 이중 원"
+            ]
+          },
+          "position": 15
+        },
+        {
+          "id": "fScale:ActionHUD",
+          "type": "slider",
+          "text": "진행 게이지 크기",
+          "help": "중앙 위치는 유지하며 게이지 크기만 변경합니다. 크로스헤어 크기와 별도로 적용됩니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0.5,
+            "max": 2,
+            "step": 0.05,
+            "formatString": "{2}"
+          },
+          "position": 17
+        },
+        {
+          "id": "iStyle:HUD",
+          "type": "enum",
+          "text": "탄약 HUD 스타일",
+          "help": "기본값: 기본. 탄약 HUD의 모양을 고릅니다. 위치·크기·불투명도는 「HUD 조정」 설정을 그대로 따릅니다. 총기 이름은 한 줄로만 표시합니다. 길면 글자를 조금 줄이고, 그래도 넘치면 끝을 …로 줄입니다. 티어·[Mod N]·총기군 표시는 이름 아래 줄에 따로 표시합니다. 조준점 원호는 남은 탄을 화면 가운데 조준점 옆에 표시합니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "options": [
+              "기본",
+              "미니멀",
+              "택티컬",
+              "스카이림풍",
+              "탄알 열",
+              "조준점 원호",
+              "기울임 패널",
+              "홀로그램",
+              "세로 막대",
+              "큰 외곽 숫자",
+              "레트로 LCD",
+              "사냥꾼 가죽"
+            ]
+          },
+          "position": 14
+        }
+      ]
+    },
+    {
+      "pageDisplayName": "크로스헤어",
+      "content": [
+        {
+          "type": "header",
+          "text": "일반",
+          "position": 0
+        },
+        {
+          "id": "iStyle:Crosshair",
+          "type": "enum",
+          "text": "일반 크로스헤어 디자인",
+          "help": "정조준하지 않을 때 화면 가운데 조준점의 모양을 선택합니다. 1인칭에도 이 설정을 사용합니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "options": [
+              "기존 십자선",
+              "점",
+              "십자선 + 점",
+              "원",
+              "원 + 점",
+              "가는 십자선",
+              "분할 원 + 점",
+              "삼각 조준선",
+              "원형 십자선",
+              "원형 개방 십자선",
+              "눈금 십자선",
+              "분할 원 + 십자선 + 점",
+              "V자 + 거리 눈금",
+              "T자 조준선"
+            ]
+          },
+          "position": 2
+        },
+        {
+          "id": "iColor:Crosshair",
+          "type": "enum",
+          "text": "일반 크로스헤어 색상",
+          "help": "일반 크로스헤어의 색상을 흰색·적색·녹색·청록·노랑 중 선택합니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "options": [
+              "흰색",
+              "적색",
+              "녹색",
+              "청록",
+              "노랑"
+            ]
+          },
+          "position": 4
+        },
+        {
+          "id": "fScale:Crosshair",
+          "type": "slider",
+          "text": "일반 크로스헤어 크기",
+          "help": "일반 사격에서 선의 길이·두께와 점·원의 크기를 0.50~10.00배로 조절합니다. 십자선의 안쪽 끝과 추가 간격은 그대로입니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0.5,
+            "max": 10.0,
+            "step": 0.05,
+            "formatString": "{2}x"
+          },
+          "position": 6
+        },
+        {
+          "id": "iStyle:ADSCrosshair",
+          "type": "enum",
+          "text": "정조준 크로스헤어 디자인",
+          "help": "1인칭과 3인칭 모든 헤이즈 총기 정조준 중 화면 가운데 조준점의 모양을 선택합니다. 비정조준 조준점은 HUD 페이지에서 별도로 설정합니다. 최초 적용 시 기존 조준점 설정을 이어받습니다. 저격소총에도 동일하게 적용합니다. 눈금은 장식이며 실제 거리 측정용이 아닙니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "options": [
+              "기존 십자선",
+              "점",
+              "십자선 + 점",
+              "원",
+              "원 + 점",
+              "가는 십자선",
+              "분할 원 + 점",
+              "삼각 조준선",
+              "원형 십자선",
+              "원형 개방 십자선",
+              "눈금 십자선",
+              "분할 원 + 십자선 + 점",
+              "V자 + 거리 눈금",
+              "T자 조준선"
+            ]
+          },
+          "position": 8
+        },
+        {
+          "id": "iColor:ADSCrosshair",
+          "type": "enum",
+          "text": "정조준 크로스헤어 색상",
+          "help": "흰색·적색·녹색·청록·노랑 중 선택합니다. 이 조준점의 모든 디자인에 적용하며 다른 조준점의 색상과 별도로 저장됩니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "options": [
+              "흰색",
+              "적색",
+              "녹색",
+              "청록",
+              "노랑"
+            ]
+          },
+          "position": 10
+        },
+        {
+          "id": "fScale:ADSCrosshair",
+          "type": "slider",
+          "text": "정조준 크로스헤어 크기",
+          "help": "정조준 중 선의 길이·두께와 점·원의 크기를 0.50~10.00배로 조절합니다. 십자선의 안쪽 끝과 추가 간격은 그대로입니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0.5,
+            "max": 10.0,
+            "step": 0.05,
+            "formatString": "{2}x"
+          },
+          "position": 12
+        },
+        {
+          "id": "bDynamicSpread:Crosshair",
+          "type": "toggle",
+          "text": "탄퍼짐에 따라 조준점 벌리기",
+          "help": "이동, 정조준, 연사 등에 따라 달라지는 탄퍼짐을 조준점 간격으로 표시합니다. 기본값은 켜짐입니다. 끄면 기본 간격 추가와 탄퍼짐 간격을 적용하지 않습니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "position": 14
+        },
+        {
+          "id": "fBaseGap:Crosshair",
+          "type": "slider",
+          "text": "조준점 기본 간격 추가",
+          "help": "탄퍼짐 표시를 켰을 때만 모양의 기본 간격에 이 값을 픽셀 단위로 더합니다. 조준점 크기를 바꿔도 추가 간격은 그대로입니다. 기본값은 0픽셀입니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 30,
+            "step": 1,
+            "formatString": "{0} px"
+          },
+          "position": 16
+        },
+        {
+          "id": "fSpreadDisplayScale:Crosshair",
+          "type": "slider",
+          "text": "조준점 최대 벌어짐 배율",
+          "help": "탄퍼짐 표시를 켰을 때 적용합니다. 1.00배는 기존 표시와 같고, 2.00배는 총기의 최대 탄퍼짐에서 탄퍼짐으로 더해지는 간격을 두 배로 표시합니다. 기본 간격과 실제 탄퍼짐은 유지됩니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0.5,
+            "max": 2.0,
+            "step": 0.05,
+            "formatString": "{2}x"
+          },
+          "position": 18
+        },
+        {
+          "type": "text",
+          "text": "총기군별 일반 · 정조준 조준점 설정",
+          "help": "각 총기군의 모양과 크기를 따로 지정합니다. 모양의 ‘공통 설정 사용’과 크기 0은 이 페이지 상단의 일반·정조준 공통 설정을 따릅니다. 색상도 이 페이지의 공통 색상을 사용합니다. 총기군별 크기를 바꿔도 추가 간격은 그대로입니다.",
+          "position": 20
+        },
+        {
+          "type": "header",
+          "text": "돌격소총",
+          "position": 22
+        },
+        {
+          "id": "iHipAssault:ClassCrosshair",
+          "type": "enum",
+          "text": "일반 크로스헤어 디자인",
+          "help": "돌격소총의 일반 조준점 모양을 지정합니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "defaultValue": 0,
+            "options": [
+              "공통 설정 사용",
+              "기존 십자선",
+              "점",
+              "십자선 + 점",
+              "원",
+              "원 + 점",
+              "가는 십자선",
+              "분할 원 + 점",
+              "삼각 조준선",
+              "원형 십자선",
+              "원형 개방 십자선",
+              "눈금 십자선",
+              "분할 원 + 십자선 + 점",
+              "V자 + 거리 눈금",
+              "T자 조준선"
+            ]
+          },
+          "position": 24
+        },
+        {
+          "id": "fHipScaleAssault:ClassCrosshair",
+          "type": "slider",
+          "text": "일반 크로스헤어 크기",
+          "help": "0 = 공통 크기 사용. 0.5~10.0 = 돌격소총의 일반 조준점 크기.",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "defaultValue": 0,
+            "min": 0,
+            "max": 10.0,
+            "step": 0.5,
+            "formatString": "{1}x (0=공통)"
+          },
+          "position": 26
+        },
+        {
+          "id": "iADSAssault:ClassCrosshair",
+          "type": "enum",
+          "text": "정조준 크로스헤어 디자인",
+          "help": "돌격소총의 정조준 조준점 모양을 지정합니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "defaultValue": 0,
+            "options": [
+              "공통 설정 사용",
+              "기존 십자선",
+              "점",
+              "십자선 + 점",
+              "원",
+              "원 + 점",
+              "가는 십자선",
+              "분할 원 + 점",
+              "삼각 조준선",
+              "원형 십자선",
+              "원형 개방 십자선",
+              "눈금 십자선",
+              "분할 원 + 십자선 + 점",
+              "V자 + 거리 눈금",
+              "T자 조준선"
+            ]
+          },
+          "position": 28
+        },
+        {
+          "id": "fADSScaleAssault:ClassCrosshair",
+          "type": "slider",
+          "text": "정조준 크로스헤어 크기",
+          "help": "0 = 공통 크기 사용. 0.5~10.0 = 돌격소총의 정조준 조준점 크기.",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "defaultValue": 0,
+            "min": 0,
+            "max": 10.0,
+            "step": 0.5,
+            "formatString": "{1}x (0=공통)"
+          },
+          "position": 30
+        },
+        {
+          "type": "header",
+          "text": "기관단총",
+          "position": 32
+        },
+        {
+          "id": "iHipSMG:ClassCrosshair",
+          "type": "enum",
+          "text": "일반 크로스헤어 디자인",
+          "help": "기관단총의 일반 조준점 모양을 지정합니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "defaultValue": 0,
+            "options": [
+              "공통 설정 사용",
+              "기존 십자선",
+              "점",
+              "십자선 + 점",
+              "원",
+              "원 + 점",
+              "가는 십자선",
+              "분할 원 + 점",
+              "삼각 조준선",
+              "원형 십자선",
+              "원형 개방 십자선",
+              "눈금 십자선",
+              "분할 원 + 십자선 + 점",
+              "V자 + 거리 눈금",
+              "T자 조준선"
+            ]
+          },
+          "position": 34
+        },
+        {
+          "id": "fHipScaleSMG:ClassCrosshair",
+          "type": "slider",
+          "text": "일반 크로스헤어 크기",
+          "help": "0 = 공통 크기 사용. 0.5~10.0 = 기관단총의 일반 조준점 크기.",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "defaultValue": 0,
+            "min": 0,
+            "max": 10.0,
+            "step": 0.5,
+            "formatString": "{1}x (0=공통)"
+          },
+          "position": 36
+        },
+        {
+          "id": "iADSSMG:ClassCrosshair",
+          "type": "enum",
+          "text": "정조준 크로스헤어 디자인",
+          "help": "기관단총의 정조준 조준점 모양을 지정합니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "defaultValue": 0,
+            "options": [
+              "공통 설정 사용",
+              "기존 십자선",
+              "점",
+              "십자선 + 점",
+              "원",
+              "원 + 점",
+              "가는 십자선",
+              "분할 원 + 점",
+              "삼각 조준선",
+              "원형 십자선",
+              "원형 개방 십자선",
+              "눈금 십자선",
+              "분할 원 + 십자선 + 점",
+              "V자 + 거리 눈금",
+              "T자 조준선"
+            ]
+          },
+          "position": 38
+        },
+        {
+          "id": "fADSScaleSMG:ClassCrosshair",
+          "type": "slider",
+          "text": "정조준 크로스헤어 크기",
+          "help": "0 = 공통 크기 사용. 0.5~10.0 = 기관단총의 정조준 조준점 크기.",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "defaultValue": 0,
+            "min": 0,
+            "max": 10.0,
+            "step": 0.5,
+            "formatString": "{1}x (0=공통)"
+          },
+          "position": 40
+        },
+        {
+          "type": "header",
+          "text": "권총",
+          "position": 1
+        },
+        {
+          "id": "iHipPistol:ClassCrosshair",
+          "type": "enum",
+          "text": "일반 크로스헤어 디자인",
+          "help": "권총의 일반 조준점 모양을 지정합니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "defaultValue": 0,
+            "options": [
+              "공통 설정 사용",
+              "기존 십자선",
+              "점",
+              "십자선 + 점",
+              "원",
+              "원 + 점",
+              "가는 십자선",
+              "분할 원 + 점",
+              "삼각 조준선",
+              "원형 십자선",
+              "원형 개방 십자선",
+              "눈금 십자선",
+              "분할 원 + 십자선 + 점",
+              "V자 + 거리 눈금",
+              "T자 조준선"
+            ]
+          },
+          "position": 3
+        },
+        {
+          "id": "fHipScalePistol:ClassCrosshair",
+          "type": "slider",
+          "text": "일반 크로스헤어 크기",
+          "help": "0 = 공통 크기 사용. 0.5~10.0 = 권총의 일반 조준점 크기.",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "defaultValue": 0,
+            "min": 0,
+            "max": 10.0,
+            "step": 0.5,
+            "formatString": "{1}x (0=공통)"
+          },
+          "position": 5
+        },
+        {
+          "id": "iADSPistol:ClassCrosshair",
+          "type": "enum",
+          "text": "정조준 크로스헤어 디자인",
+          "help": "권총의 정조준 조준점 모양을 지정합니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "defaultValue": 0,
+            "options": [
+              "공통 설정 사용",
+              "기존 십자선",
+              "점",
+              "십자선 + 점",
+              "원",
+              "원 + 점",
+              "가는 십자선",
+              "분할 원 + 점",
+              "삼각 조준선",
+              "원형 십자선",
+              "원형 개방 십자선",
+              "눈금 십자선",
+              "분할 원 + 십자선 + 점",
+              "V자 + 거리 눈금",
+              "T자 조준선"
+            ]
+          },
+          "position": 7
+        },
+        {
+          "id": "fADSScalePistol:ClassCrosshair",
+          "type": "slider",
+          "text": "정조준 크로스헤어 크기",
+          "help": "0 = 공통 크기 사용. 0.5~10.0 = 권총의 정조준 조준점 크기.",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "defaultValue": 0,
+            "min": 0,
+            "max": 10.0,
+            "step": 0.5,
+            "formatString": "{1}x (0=공통)"
+          },
+          "position": 9
+        },
+        {
+          "type": "header",
+          "text": "DMR",
+          "position": 11
+        },
+        {
+          "id": "iHipDMR:ClassCrosshair",
+          "type": "enum",
+          "text": "일반 크로스헤어 디자인",
+          "help": "DMR의 일반 조준점 모양을 지정합니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "defaultValue": 0,
+            "options": [
+              "공통 설정 사용",
+              "기존 십자선",
+              "점",
+              "십자선 + 점",
+              "원",
+              "원 + 점",
+              "가는 십자선",
+              "분할 원 + 점",
+              "삼각 조준선",
+              "원형 십자선",
+              "원형 개방 십자선",
+              "눈금 십자선",
+              "분할 원 + 십자선 + 점",
+              "V자 + 거리 눈금",
+              "T자 조준선"
+            ]
+          },
+          "position": 13
+        },
+        {
+          "id": "fHipScaleDMR:ClassCrosshair",
+          "type": "slider",
+          "text": "일반 크로스헤어 크기",
+          "help": "0 = 공통 크기 사용. 0.5~10.0 = DMR의 일반 조준점 크기.",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "defaultValue": 0,
+            "min": 0,
+            "max": 10.0,
+            "step": 0.5,
+            "formatString": "{1}x (0=공통)"
+          },
+          "position": 15
+        },
+        {
+          "id": "iADSDMR:ClassCrosshair",
+          "type": "enum",
+          "text": "정조준 크로스헤어 디자인",
+          "help": "DMR의 정조준 조준점 모양을 지정합니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "defaultValue": 0,
+            "options": [
+              "공통 설정 사용",
+              "기존 십자선",
+              "점",
+              "십자선 + 점",
+              "원",
+              "원 + 점",
+              "가는 십자선",
+              "분할 원 + 점",
+              "삼각 조준선",
+              "원형 십자선",
+              "원형 개방 십자선",
+              "눈금 십자선",
+              "분할 원 + 십자선 + 점",
+              "V자 + 거리 눈금",
+              "T자 조준선"
+            ]
+          },
+          "position": 17
+        },
+        {
+          "id": "fADSScaleDMR:ClassCrosshair",
+          "type": "slider",
+          "text": "정조준 크로스헤어 크기",
+          "help": "0 = 공통 크기 사용. 0.5~10.0 = DMR의 정조준 조준점 크기.",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "defaultValue": 0,
+            "min": 0,
+            "max": 10.0,
+            "step": 0.5,
+            "formatString": "{1}x (0=공통)"
+          },
+          "position": 21
+        },
+        {
+          "type": "header",
+          "text": "저격소총",
+          "position": 23
+        },
+        {
+          "id": "iHipSniper:ClassCrosshair",
+          "type": "enum",
+          "text": "일반 크로스헤어 디자인",
+          "help": "저격소총의 일반 조준점 모양을 지정합니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "defaultValue": 0,
+            "options": [
+              "공통 설정 사용",
+              "기존 십자선",
+              "점",
+              "십자선 + 점",
+              "원",
+              "원 + 점",
+              "가는 십자선",
+              "분할 원 + 점",
+              "삼각 조준선",
+              "원형 십자선",
+              "원형 개방 십자선",
+              "눈금 십자선",
+              "분할 원 + 십자선 + 점",
+              "V자 + 거리 눈금",
+              "T자 조준선"
+            ]
+          },
+          "position": 25
+        },
+        {
+          "id": "fHipScaleSniper:ClassCrosshair",
+          "type": "slider",
+          "text": "일반 크로스헤어 크기",
+          "help": "0 = 공통 크기 사용. 0.5~10.0 = 저격소총의 일반 조준점 크기.",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "defaultValue": 0,
+            "min": 0,
+            "max": 10.0,
+            "step": 0.5,
+            "formatString": "{1}x (0=공통)"
+          },
+          "position": 27
+        },
+        {
+          "id": "iADSSniper:ClassCrosshair",
+          "type": "enum",
+          "text": "정조준 크로스헤어 디자인",
+          "help": "저격소총의 정조준 조준점 모양을 지정합니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "defaultValue": 0,
+            "options": [
+              "공통 설정 사용",
+              "기존 십자선",
+              "점",
+              "십자선 + 점",
+              "원",
+              "원 + 점",
+              "가는 십자선",
+              "분할 원 + 점",
+              "삼각 조준선",
+              "원형 십자선",
+              "원형 개방 십자선",
+              "눈금 십자선",
+              "분할 원 + 십자선 + 점",
+              "V자 + 거리 눈금",
+              "T자 조준선"
+            ]
+          },
+          "position": 29
+        },
+        {
+          "id": "fADSScaleSniper:ClassCrosshair",
+          "type": "slider",
+          "text": "정조준 크로스헤어 크기",
+          "help": "0 = 공통 크기 사용. 0.5~10.0 = 저격소총의 정조준 조준점 크기.",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "defaultValue": 0,
+            "min": 0,
+            "max": 10.0,
+            "step": 0.5,
+            "formatString": "{1}x (0=공통)"
+          },
+          "position": 31
+        },
+        {
+          "type": "header",
+          "text": "샷건",
+          "position": 33
+        },
+        {
+          "id": "iHipShotgun:ClassCrosshair",
+          "type": "enum",
+          "text": "일반 크로스헤어 디자인",
+          "help": "샷건의 일반 조준점 모양을 지정합니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "defaultValue": 0,
+            "options": [
+              "공통 설정 사용",
+              "기존 십자선",
+              "점",
+              "십자선 + 점",
+              "원",
+              "원 + 점",
+              "가는 십자선",
+              "분할 원 + 점",
+              "삼각 조준선",
+              "원형 십자선",
+              "원형 개방 십자선",
+              "눈금 십자선",
+              "분할 원 + 십자선 + 점",
+              "V자 + 거리 눈금",
+              "T자 조준선"
+            ]
+          },
+          "position": 35
+        },
+        {
+          "id": "fHipScaleShotgun:ClassCrosshair",
+          "type": "slider",
+          "text": "일반 크로스헤어 크기",
+          "help": "0 = 공통 크기 사용. 0.5~10.0 = 샷건의 일반 조준점 크기.",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "defaultValue": 0,
+            "min": 0,
+            "max": 10.0,
+            "step": 0.5,
+            "formatString": "{1}x (0=공통)"
+          },
+          "position": 37
+        },
+        {
+          "id": "iADSShotgun:ClassCrosshair",
+          "type": "enum",
+          "text": "정조준 크로스헤어 디자인",
+          "help": "샷건의 정조준 조준점 모양을 지정합니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "defaultValue": 0,
+            "options": [
+              "공통 설정 사용",
+              "기존 십자선",
+              "점",
+              "십자선 + 점",
+              "원",
+              "원 + 점",
+              "가는 십자선",
+              "분할 원 + 점",
+              "삼각 조준선",
+              "원형 십자선",
+              "원형 개방 십자선",
+              "눈금 십자선",
+              "분할 원 + 십자선 + 점",
+              "V자 + 거리 눈금",
+              "T자 조준선"
+            ]
+          },
+          "position": 39
+        },
+        {
+          "id": "fADSScaleShotgun:ClassCrosshair",
+          "type": "slider",
+          "text": "정조준 크로스헤어 크기",
+          "help": "0 = 공통 크기 사용. 0.5~10.0 = 샷건의 정조준 조준점 크기.",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "defaultValue": 0,
+            "min": 0,
+            "max": 10.0,
+            "step": 0.5,
+            "formatString": "{1}x (0=공통)"
+          },
+          "position": 41
+        }
+      ]
+    },
+    {
+      "pageDisplayName": "키 설정",
+      "content": [
+        {
+          "type": "header",
+          "text": "일반",
+          "position": 0
+        },
+        {
+          "id": "iReload:Keys",
+          "text": "장전 키",
+          "type": "keymap",
+          "help": "키보드 키 또는 게임패드 버튼을 지정합니다. 게임패드는 비어 있는 버튼이나 기본 무기 꺼내기·넣기 버튼을 사용할 수 있습니다. 총기를 꺼낸 동안 장전으로 동작합니다.\n키 교환 옵션은 키보드에만 적용됩니다.\n무기 꺼내기·넣기 버튼을 장전에 지정하면, 꺼낸 헤이즈 총기의 납도에는 키보드 조작이나 인벤토리 장착 해제를 사용해야 합니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "defaultValue": 45
+          },
+          "position": 2,
+          "ignoreConflicts": true
+        },
+        {
+          "id": "bSwap:Keys",
+          "text": "무기 꺼내기·넣기와 장전 키 교환",
+          "type": "toggle",
+          "help": "게임 조작 설정의 무기 꺼내기·넣기 키와 위의 헤이즈 장전 키를 서로 바꿔서 씁니다(게임 조작 설정 자체는 바꾸지 않음). 예) 장전 R, 넣기 O를 원하면 두 가지 중 하나만: ① 게임 조작 설정의 무기 꺼내기를 O로 바꾸고, 장전 키 R, 이 교환은 끔 ② 게임 조작 설정은 기본(R) 그대로, 장전 키 O, 이 교환을 켬. 조작 설정도 바꾸고 교환도 켜면 다시 뒤바뀝니다. 교환을 적용할 수 없으면 화면에 알림이 나옵니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool",
+            "defaultValue": false
+          },
+          "position": 4
+        },
+        {
+          "type": "text",
+          "text": "적용된 키와 충돌 여부는 모드 상태•유지•보수에서 확인하세요.",
+          "position": 6
+        },
+        {
+          "type": "header",
+          "text": "사격술 시스템",
+          "position": 1
+        },
+        {
+          "type": "keymap",
+          "id": "iPower:Marksmanship",
+          "text": "총기의 특수능력 단축키",
+          "help": "기본 값 : C\n장착 총기에 따른 최종 퍽의 추가 특수 능력을 사용합니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "defaultValue": 46
+          },
+          "position": 3
+        },
+        {
+          "type": "keymap",
+          "id": "iTree:Marksmanship",
+          "text": "사격술 트리 단축키",
+          "help": "기본값은 미지정입니다. 비어 있는 키보드 키 또는 게임패드 버튼으로 사격술 트리를 엽니다. 메뉴·대화·텍스트 입력 중에는 작동하지 않습니다.\n게임 조작·장전·특수능력 키와 겹치면 해제됩니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "defaultValue": -1
+          },
+          "position": 5
+        },
+        {
+          "type": "header",
+          "text": "정조준",
+          "position": 7
+        },
+        {
+          "id": "iMelee:ADS",
+          "type": "keymap",
+          "ignoreConflicts": true,
+          "text": "정조준 사용 시 근접공격 키",
+          "help": "비어 있는 키보드 키 또는 게임패드 버튼을 지정해 주세요. 기본값은 미지정입니다(사용하려면 키를 지정해 주세요). 정조준 기능을 켠 1인칭과 3인칭 헤이즈 총기에 적용됩니다.\n기본 조작·헤이즈 단축키·TK Dodge와 겹치면 적용하지 않고 이유를 알립니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "defaultValue": -1
+          },
+          "position": 9
+        },
+        {
+          "type": "header",
+          "text": "총기 개조",
+          "position": 8
+        },
+        {
+          "id": "iModMenu:Keys",
+          "text": "총기 개조 창 열기",
+          "type": "keymap",
+          "ignoreConflicts": true,
+          "help": "키보드 키 또는 게임패드 버튼으로 헤이즈 총기 개조 창을 엽니다. 기본값은 Y입니다.\n전투 중이거나 다른 메뉴가 열려 있으면 열리지 않습니다. 창이 열린 동안 게임은 일시정지됩니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "defaultValue": 21
+          },
+          "position": 10
+        }
+      ]
+    },
+    {
+      "pageDisplayName": "모드 기본 설정",
+      "content": [
+        {
+          "type": "header",
+          "text": "탄약",
+          "position": 0
+        },
+        {
+          "id": "bAutoEquip:Ammo",
+          "type": "toggle",
+          "text": "총기 장착 시 탄약 자동 장착",
+          "help": "총기를 장착할 때 각 총기군에 호환되는 탄약을 자동으로 장착합니다.\n일반탄을 우선하여 자동 장착합니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "groupControl": 43,
+          "position": 2
+        },
+        {
+          "id": "bAllowSilverFallback:Ammo",
+          "type": "toggle",
+          "text": "다른 소재 탄약 자동 전환",
+          "help": "'총기 장착 시 탄약 자동 장착' 옵션이 켜져 있어야 적용됩니다. \n현재 총기의 일반탄을 모두 소모했을 때 다른 소재의 탄으로 대체하여 장착합니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "groupCondition": 43,
+          "groupBehavior": "disable",
+          "position": 4
+        },
+        {
+          "type": "header",
+          "text": "반동 / 탄퍼짐",
+          "position": 6
+        },
+        {
+          "id": "bEnabled:Recoil",
+          "text": "카메라 반동 사용",
+          "type": "toggle",
+          "help": "총기의 반동에 따라 화면이 흔들립니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "position": 8
+        },
+        {
+          "id": "fMultiplier:Recoil",
+          "text": "전체 반동 배율",
+          "type": "slider",
+          "help": "전체 반동 배율을 설정합니다. ( 기본값 : 1.00 ) 세로반동과 가로반동에 함께 적용됩니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 3,
+            "step": 0.05,
+            "formatString": "{2}"
+          },
+          "position": 10
+        },
+        {
+          "id": "fMultiplier:Spread",
+          "text": "전체 탄퍼짐 배율",
+          "type": "slider",
+          "help": "실제 사격의 전체 탄퍼짐 배율을 설정합니다. 기본값은 1.00배입니다. 조준점 표시만 조절하려면 조준점 최대 벌어짐 배율을 사용하세요.",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 3,
+            "step": 0.05,
+            "formatString": "{2}"
+          },
+          "position": 12
+        },
+        {
+          "id": "fRecovery:Recoil",
+          "text": "반동 복귀 비율",
+          "type": "slider",
+          "help": "연사를 멈추면 세로·가로반동으로 움직인 시야가 이 비율만큼 처음 조준 위치로 천천히 돌아옵니다. 0 = 끔. 모든 시점에 적용됩니다. ( 기본값 : 0% )",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 100,
+            "step": 5,
+            "formatString": "{0}%"
+          },
+          "position": 14
+        },
+        {
+          "type": "header",
+          "text": "가격 설정",
+          "position": 1
+        },
+        {
+          "type": "text",
+          "text": "가격 배율 안내 · 기본 1.00",
+          "position": 3,
+          "help": "기본 값 : 1.00 / 구매 및 판매에 모두에 적용됩니다. 화술 보정도 유지됩니다. 값을 변경한 뒤에는 거래 창을 다시 여세요."
+        },
+        {
+          "id": "fGuns:Prices",
+          "type": "slider",
+          "text": "총기 가격 배율",
+          "help": "기본 값 : 1.00\n헤이즈가 판매하는 총기들에 적용됩니다. 모드에서 설정된 기본 가격을 기준으로 계산합니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0.1,
+            "max": 10,
+            "step": 0.05,
+            "formatString": "{2}"
+          },
+          "position": 5
+        },
+        {
+          "id": "fAmmo:Prices",
+          "type": "slider",
+          "text": "탄약 가격 배율",
+          "help": "기본 값 : 1.00\n헤이즈가 판매하는 총기의 탄약들에 적용됩니다. 모드에서 설정된 기본 가격을 기준으로 계산합니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0.1,
+            "max": 10,
+            "step": 0.05,
+            "formatString": "{2}"
+          },
+          "position": 7
+        },
+        {
+          "id": "fParts:Prices",
+          "type": "slider",
+          "text": "부품·강화 키트 가격 배율",
+          "help": "기본값: 1.00배. 개조 키트 7종(탄창·총구·배럴·개머리판·마운트·도색·리시버)과 T2·T3 총기 개량 키트의 구매·판매 가격에 적용합니다. 고정 기본 가격을 기준으로 계산하며 화술 할인은 유지됩니다. 변경 후 거래 창을 다시 여세요.",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0.1,
+            "max": 10,
+            "step": 0.05,
+            "formatString": "{2}",
+            "defaultValue": 1
+          },
+          "position": 9
+        },
+        {
+          "type": "header",
+          "text": "이동 속도",
+          "position": 11
+        },
+        {
+          "id": "bEnabled:EquipMove",
+          "type": "toggle",
+          "text": "총기 장착 시 이동 속도 감소",
+          "help": "기본값: 켜짐. 켜면 Haze 총기를 장착한 동안 총기마다 정해진 만큼 이동 속도가 줄어듭니다(총기 문서 「장착 이동속도」, 기본: 권총 0%, 기관단총 -3%, 돌격소총 -5%, 샷건 -5%, 지정사수소총 -8%, 저격소총 -10%, 기관총 -15%). 개조품의 이동 속도 효과는 그 위에 더해지고, 개조품으로 총기군이 바뀌어도 이 값은 그대로입니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "position": 13
+        },
+        {
+          "type": "header",
+          "text": "격발 후 장전",
+          "position": 16
+        },
+        {
+          "id": "bAutoAfterShot:Cycle",
+          "type": "toggle",
+          "text": "격발 후 자동 장전",
+          "help": "기본값: 켜짐. 볼트액션·펌프·레버액션처럼 한 발 쏘고 손으로 장전하는 총기에 적용됩니다. 끄면 정조준 중에 쏜 뒤 정조준을 풀거나 왼쪽 클릭을 한 번 더 해야 장전 동작을 합니다. 켜면 정조준 중에도 쏘자마자 장전 동작을 하고, 끝나면 정조준으로 돌아갑니다(조준 키를 누르고 있을 때).",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "position": 18
+        },
+        {
+          "type": "header",
+          "text": "총기 자세 보정",
+          "position": 20
+        },
+        {
+          "type": "header",
+          "text": "아킴보",
+          "position": 24
+        },
+        {
+          "id": "bCantedFire:Akimbo",
+          "type": "toggle",
+          "text": "총을 눕혀서 사격",
+          "help": "기본값: 켜짐. 아킴보(양손 권총)를 쏠 때 두 총을 안쪽으로 눕힌 자세로 쏩니다. 마지막 사격 뒤 1초가 지나면 원래 자세로 돌아갑니다. 1인칭과 3인칭 모두 적용됩니다. 명중률과 피해는 바뀌지 않습니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "position": 26
+        },
+        {
+          "id": "bEnabled:WeaponRest",
+          "type": "toggle",
+          "text": "다른 모션에서 총기 뒤집힘 보정",
+          "help": "기본값: 켜짐. Haze 총기를 든 채 다른 모드나 바닐라의 모션(달리다 멈추기, 대기 동작 등)이 재생되어 총이 손에서 뒤집히면, 그 총의 Haze 대기 자세로 총을 바로잡습니다. 플레이어와 NPC 모두 적용됩니다. 장전·사격·정조준·꺼내기 중에는 작동하지 않습니다. 뼈대와 동작은 바꾸지 않고 총 모델의 각도만 고칩니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "position": 22
+        },
+        {
+          "type": "header",
+          "text": "NPC 총기",
+          "position": 15
+        },
+        {
+          "id": "bEnabled:NpcGun",
+          "type": "toggle",
+          "text": "NPC 총기 AI",
+          "help": "기본값: 켜짐. 켜면 「헤이즈의 총기 가이드」를 지닌 NPC(동료)가 Haze 총기를 총기답게 씁니다: 총기마다 정해진 탄창·연사·장전 시간, 자동화기는 끊어 쏘기, 총기군별 교전 거리. 책이 없는 NPC는 Haze 총기를 장착하지 않습니다. 책은 헤이즈가 1000골드에 팝니다(사격술 50, 사격술 모듈이 없으면 레벨 15부터). 끄면 NPC는 예전처럼 석궁 방식으로 쏩니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "position": 17
+        },
+        {
+          "id": "iAmmoMode:NpcGun",
+          "type": "enum",
+          "text": "NPC 탄 소모",
+          "help": "기본값: 실제. 실제는 NPC가 쏜 만큼 그 NPC의 탄약이 줄어듭니다(쏜 탄은 탄이 떨어질 때, 전투가 끝날 때, 저장할 때 한꺼번에 뺍니다). 무한은 탄약이 줄지 않습니다. 탄약을 하나도 지니지 않은 NPC는 무한이어도 쏘지 않습니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "options": [
+              "실제",
+              "무한"
+            ]
+          },
+          "position": 19
+        },
+        {
+          "id": "fSpread:NpcGun",
+          "type": "slider",
+          "text": "NPC 탄퍼짐 배율",
+          "help": "기본값: 2.00. 동료가 아닌 NPC(적대 NPC 등)가 쏘는 Haze 총기의 탄퍼짐에 곱합니다. 동료는 아래 「동료 탄퍼짐 배율」을 씁니다. NPC의 탄퍼짐은 그 총의 3인칭 견착 정조준 최대 탄퍼짐이 기준입니다. 작을수록 정확합니다(0 = 탄퍼짐 없음, 1.00 = 기준 그대로, 5.00 = 다섯 배). 그 위에 NPC의 궁술 기술에 따라 곱합니다(궁술 0 = 133%, 50 = 100%, 100 = 66%).",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0.0,
+            "max": 5.0,
+            "step": 0.05,
+            "formatString": "{2}"
+          },
+          "position": 21
+        },
+        {
+          "id": "fSpreadFollower:NpcGun",
+          "type": "slider",
+          "text": "동료 탄퍼짐 배율",
+          "help": "기본값: 2.00. 플레이어의 동료(팀원)가 쏘는 Haze 총기의 탄퍼짐에 곱합니다. 기준과 궁술 보정은 「NPC 탄퍼짐 배율」과 같습니다. 작을수록 정확합니다(0 = 탄퍼짐 없음, 1.00 = 기준 그대로, 5.00 = 다섯 배).",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0.0,
+            "max": 5.0,
+            "step": 0.05,
+            "formatString": "{2}"
+          },
+          "position": 23
+        },
+        {
+          "id": "iMaxActors:NpcGun",
+          "type": "slider",
+          "text": "총기 AI 최대 인원",
+          "help": "기본값: 24명. Haze 총기 AI가 동시에 맡는 NPC 수의 상한입니다. 상한에 닿으면 그 뒤에 총을 든 NPC는 자리가 빌 때까지 쏘지 않습니다. 값이 커도 실제로 싸우는 NPC가 많을 때만 부담이 늘어납니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 8,
+            "max": 64,
+            "step": 1,
+            "formatString": "{0}명"
+          },
+          "position": 25
+        },
+        {
+          "id": "bPartMotion:NpcGun",
+          "type": "toggle",
+          "text": "NPC 총기 부품 움직임",
+          "help": "기본값: 꺼짐. 켜면 NPC가 쏘거나 장전할 때 총의 노리쇠·레버·해머 같은 부품이 플레이어 총처럼 움직입니다. 부품 동작 자료가 있는 총에만 적용됩니다. NPC가 많으면 조금 무거워집니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "position": 27
+        },
+        {
+          "id": "bMagazines:NpcGun",
+          "type": "toggle",
+          "text": "NPC 탄창 떨어뜨리기",
+          "help": "기본값: 꺼짐. 켜면 NPC가 탄창을 장전할 때 빠진 탄창이 바닥에 떨어져 잠시 남습니다. 루팅할 수 없는 임시 외형이며, 개수와 유지 시간은 플레이어 탄창 설정을 따릅니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "position": 29
+        },
+        {
+          "id": "bCasings:NpcGun",
+          "type": "toggle",
+          "text": "NPC 탄피",
+          "help": "기본값: 꺼짐. 켜면 NPC가 쏠 때 탄피가 튀어 바닥에 잠시 남습니다. 루팅할 수 없는 임시 외형이며, 개수와 유지 시간은 플레이어 탄피 설정을 따릅니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "position": 31
+        }
+      ]
+    },
+    {
+      "pageDisplayName": "정조준",
+      "content": [
+        {
+          "type": "header",
+          "text": "정조준",
+          "position": 0
+        },
+        {
+          "id": "bEnabled:ADS",
+          "type": "toggle",
+          "text": "헤이즈 정조준 사용",
+          "help": "1인칭과 3인칭 헤이즈 총기의 우클릭을 정조준으로 바꿉니다. 확대·유지/토글·스태미나·이동 설정을 함께 사용합니다. 전용 스코프 HUD를 사용할 때만 1인칭에서 3인칭으로 전환하고, 정조준 종료 후 복귀합니다. 정조준 중에는 시점 전환 키와 휠을 사용할 수 없습니다. 끄면 기존 우클릭 동작으로 돌아갑니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "position": 2
+        },
+        {
+          "id": "iMode:ADS",
+          "type": "enum",
+          "text": "정조준 조작 방식",
+          "help": "유지: 우클릭을 누르는 동안 조준합니다. \n토글: 한 번 클릭하면 조준하고 다시 클릭하면 해제합니다. \n질주·회피·납도·무기 교체·장전·메뉴·1인칭 전환 시 해제됩니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "options": [
+              "유지",
+              "토글"
+            ]
+          },
+          "position": 4
+        },
+        {
+          "id": "fMovementReduction:ADS",
+          "type": "slider",
+          "text": "정조준 상태의 이동속도 감소율",
+          "help": "기본 값 : 60%",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 95,
+            "step": 5,
+            "formatString": "{0}%"
+          },
+          "position": 8
+        },
+        {
+          "id": "fStaminaPerSecond:ADS",
+          "type": "slider",
+          "text": "정조준 스태미나 소모 / 초",
+          "help": "실제 시간 1초당 소모량입니다. 기본 10. 시간 감속 중에도 동일하며 정조준 중 자연 회복은 멈춥니다. 소진되면(0) 조준과 자동 복귀가 해제되어 다시 우클릭해야 합니다. 정조준에 새로 들어가려면 스태미나가 최대치의 10% 이상이어야 합니다(1인칭 정조준·스코프 오버레이·3인칭 견착 공통). 볼트·펌프 중에는 소모하지 않습니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 1,
+            "max": 30,
+            "step": 0.5,
+            "formatString": "{1}/초"
+          },
+          "position": 10
+        },
+        {
+          "type": "header",
+          "text": "정조준 조준선 보정",
+          "position": 12
+        },
+        {
+          "id": "bFirstPerson:AimLock",
+          "type": "toggle",
+          "text": "1인칭 정조준 조준선 보정",
+          "help": "기본값: 켜짐. 1인칭 정조준 중 위아래를 보거나 좌우로 움직여도 총의 조준선이 화면 중앙을 향하도록 팔·총을 보정합니다. 장전·볼트 조작 중에는 적용하지 않습니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "position": 14
+        },
+        {
+          "id": "bThirdPerson:AimLock",
+          "type": "toggle",
+          "text": "3인칭 정조준 조준선 보정",
+          "help": "기본값: 켜짐. 3인칭 정조준 중 서기·웅크림·이동 모두에서 총이 조준점을 향하도록 두 팔과 총을 보정합니다(머리·머리카락·몸통은 움직이지 않음). TDM 상하 기울기와 함께 쓰며, 남는 차이만 채웁니다. 장전·볼트 조작 중에는 적용하지 않습니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "position": 16
+        },
+        {
+          "id": "bEnabled:AimPredict",
+          "type": "toggle",
+          "text": "ADS 예측 조준점",
+          "help": "기본값: 켜짐. 켜면 1인칭 정조준과 스코프 오버레이에서 탄이 총마다 정한 1인칭 탄퍼짐 비율만큼 줄어든 무작위 퍼짐으로 날아갑니다. 화면 중앙은 총마다 정한 세로·가로반동으로 움직입니다(모든 사격에 적용, 총기 스펙표에서 설정). 조준점·조준경·조준선은 가운데에 고정됩니다. 비정조준과 견착(3인칭 정조준), 아킴보의 탄퍼짐은 그대로입니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "position": 18
+        },
+        {
+          "id": "bEnabled:AutoPressOwned",
+          "type": "toggle",
+          "text": "돌격소총·기관단총 사격 입력 직접 처리",
+          "help": "기본값: 켜짐. 켜면 돌격소총·기관단총도 권총·지정사수소총처럼 헤이즈가 사격 입력을 직접 처리합니다. 한 발마다 나오던 석궁 당기기·발사·내리기 동작과 다른 모드(SBF 등)의 근접 동작 진입이 없어져 단발 사격 때 움찔거림이 줄어듭니다. 대신 한 발마다 나오던 팔 반동 동작은 나오지 않고(화면 반동은 그대로), 3인칭 허리 사격 때 총을 조준 자세로 들어 올린 뒤 쏩니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "position": 20
+        },
+        {
+          "id": "bEnabled:SightCalibration",
+          "type": "toggle",
+          "text": "1인칭 조준선 보정 모드",
+          "help": "기본값: 꺼짐. 팩 총과 조준선 값이 있는 본편 총의 1인칭 조준선이 조준기와 어긋날 때 직접 맞추는 기능입니다. 켜면 아래 \"조준선 보정 모드 키\"(기본 K)로 보정 모드를 켜고 끕니다. 그 총을 1인칭으로 든 상태에서만 켜집니다. 보정 모드 동안에는 정조준 키(우클릭), 방향키, Delete, Shift, Ctrl, Tab, 보정 모드 키만 게임에 들어가고 다른 키(이동, 사격, 메뉴 등)는 막힙니다. 우클릭으로 정조준한 상태에서 맞춥니다. 방향키 = 조준 화면을 위·아래·좌우로 평행 이동, Shift + 방향키 = 기울기(앞쪽 점만), Tab = 방향키를 이동/기울기로 전환(Shift를 누르지 않아도 됨), Ctrl + 위/아래 = 이동 단위 10배/10분의 1(0.001~0.1), Delete = 팩 값으로 되돌림. 보정 모드 키를 다시 누르면 끝나고, 3인칭이 되거나 총이 바뀌어도 끝납니다. 조준기 없이(기본 조준선) 맞춘 값은 그 총의 모든 조준기에 같은 양으로 적용되고, 조준기를 단 상태에서 맞춘 값은 그 조준기에만 적용됩니다(Delete로 지우면 다시 기본 보정을 따름). 바꿀 때마다 SKSE/Plugins/HazeArsenal/SightCalibration.txt에 총과 조준기별로 저장되고, 이 옵션을 꺼도 저장한 값은 계속 적용됩니다. 보정 모드 동안 1인칭 정조준에 들어갈 때마다 UFGNative.log에 측정 줄이 남습니다. 팩을 다시 만들 때 이 값이 팩에 들어가면 저장 값은 저절로 쓰이지 않습니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "groupCondition": 46,
+          "groupBehavior": "disable",
+          "position": 22
+        },
+        {
+          "id": "bEnabled:AdsEyeRelief",
+          "type": "toggle",
+          "text": "1인칭 정조준 눈과 조준기 거리 고정",
+          "help": "기본값: 켜짐. 켜면 팩 총과 조준선 값이 있는 본편 총을 1인칭으로 정조준할 때 조준기(조준선의 뒤쪽 점)를 화면 정중앙, 눈 앞 아래 거리에 맞춰 총을 옮깁니다. 조준선이 살짝 어긋나는 총도 중앙에 맞습니다. 조준선 정보가 있는 총에만 적용됩니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "groupCondition": 46,
+          "groupBehavior": "disable",
+          "position": 24
+        },
+        {
+          "id": "fDistance:AdsEyeRelief",
+          "text": "눈과 가늠자 거리 (기본 조준선)",
+          "type": "slider",
+          "help": "1인칭 정조준 때 눈에서 조준기까지의 거리입니다(게임 단위, 1 = 약 1.4cm). 작을수록 조준기가 가깝고 크게 보입니다. ( 기본값 : 12 )",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 3,
+            "max": 40,
+            "step": 0.5,
+            "formatString": "{1}"
+          },
+          "groupCondition": 46,
+          "groupBehavior": "disable",
+          "position": 26
+        },
+        {
+          "id": "fSightDistance:AdsEyeRelief",
+          "text": "눈과 조준기 거리 (조준기 장착)",
+          "type": "slider",
+          "help": "조준기(도트·홀로·스코프 등)를 단 총의 1인칭 정조준 때 눈에서 조준기 렌즈까지의 거리입니다(게임 단위, 1 = 약 1.4cm). 기본 가늠자는 위 「눈과 가늠자 거리」를 씁니다. ( 기본값 : 12 )",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 3,
+            "max": 40,
+            "step": 0.5,
+            "formatString": "{1}"
+          },
+          "groupCondition": 46,
+          "groupBehavior": "disable",
+          "position": 28
+        },
+        {
+          "id": "iModeKey:SightCalibration",
+          "type": "keymap",
+          "ignoreConflicts": true,
+          "text": "조준선 보정 모드 키",
+          "help": "1인칭 조준선 보정 모드를 켜고 끄는 키보드 키입니다. 기본값은 K입니다. 위의 \"1인칭 조준선 보정 모드\" 옵션이 켜져 있을 때만 동작합니다. 조준선 값이 있는 총을 1인칭으로 든 상태에서 누르면 보정 모드가 시작되고, 다시 누르면 끝납니다. 보정 모드 동안에는 보정 키와 정조준 키 말고 다른 입력이 막힙니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "defaultValue": 37
+          },
+          "groupCondition": 46,
+          "groupBehavior": "disable",
+          "position": 30
+        },
+        {
+          "type": "hiddenToggle",
+          "groupControl": 46,
+          "valueOptions": {
+            "sourceType": "PropertyValueBool",
+            "propertyName": "PackInstalled"
+          }
+        },
+        {
+          "type": "header",
+          "text": "설명",
+          "position": 1
+        },
+        {
+          "type": "text",
+          "text": "조준 효과: 총기별 확대 · 이동 감속 · 스태미나 소모",
+          "help": "기본적으로 정조준 시 시야 확대 효과가 적용됩니다. \n정조준 시 총기의 기본·최대 퍼짐이 감소하고, 샷건의 펠릿 산개에는 영향을 주지 않습니다.\n볼트·펌프 동작은 완료 후 유지 중인 조준으로 복귀합니다.",
+          "position": 3
+        },
+        {
+          "type": "header",
+          "text": "TDM 상하 조준 기울기",
+          "position": 5
+        },
+        {
+          "id": "bEnabled:TDMPitch",
+          "type": "toggle",
+          "text": "TDM 상하 기울기 사용",
+          "help": "기본값: 켜짐. TDM이 연결된 3인칭 Haze 정조준에서 카메라 방향에 맞춰 상체·총기를 기울입니다. TDM이 없거나 1인칭이면 적용하지 않습니다. 끄면 Haze가 적용한 기울기를 복원합니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "groupControl": 87,
+          "position": 7
+        },
+        {
+          "id": "fStrength:TDMPitch",
+          "type": "slider",
+          "text": "TDM 상하 기울기 강도",
+          "help": "기본값: 50% = 기존 기울기의 절반. 100%는 기존 동작(최대 ±20도)이며, 기존 각도 제한 결과에 0~100%를 곱합니다. 0%는 효과 없음이며 최대 각도를 늘리지 않습니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 100,
+            "step": 5,
+            "formatString": "{0}%",
+            "defaultValue": 50
+          },
+          "groupCondition": 87,
+          "groupBehavior": "disable",
+          "position": 9
+        },
+        {
+          "type": "header",
+          "text": "견착/ADS 혼용",
+          "position": 11
+        },
+        {
+          "id": "bEnabled:ShoulderAds",
+          "type": "toggle",
+          "text": "견착/ADS 혼용",
+          "help": "기본값: 켜짐. 3인칭에서만 적용됩니다. 정조준 키를 짧게 눌렀다 떼면(0.25초 미만) 1인칭 정조준으로 바꾸고, 한 번 더 누르면 끝내고 3인칭으로 돌아갑니다. 스코프 오버레이 총은 오버레이로 들어갑니다. 꾹 누르고 있으면 누르는 동안 3인칭 정조준(견착)이며, 스코프 오버레이 총도 오버레이 없이 2배로 확대합니다. 1인칭에서는 기존 정조준 방식을 따릅니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "position": 13
+        },
+        {
+          "id": "bEnabled:FixedAdsReticle1P",
+          "type": "toggle",
+          "text": "1인칭 정조준 탄퍼짐 조준점 고정",
+          "help": "기본값: 켜짐. 켜면 1인칭 정조준에서 탄퍼짐에 따라 조준점 크기가 바뀌지 않고 기본 크기로 고정됩니다. 3인칭 견착(3인칭 정조준)과 허리 사격에서는 그대로 탄퍼짐에 따라 바뀝니다. 크로스헤어 설정의 「탄퍼짐에 따라 조준점 벌리기」가 켜져 있을 때 적용됩니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "position": 15
+        }
+      ]
+    },
+    {
+      "pageDisplayName": "정조준 - 저격소총",
+      "content": [
+        {
+          "type": "header",
+          "text": "표시 및 스타일",
+          "position": 0
+        },
+        {
+          "id": "bEnabled:SniperScope",
+          "type": "toggle",
+          "text": "스코프 HUD 사용",
+          "help": "볼트액션 저격소총과 정밀 스코프를 장착한 지정사수소총의 전용 HUD입니다. 1인칭에서 이 HUD로 정조준하면 잠시 3인칭으로 전환하고 해제 후 복귀합니다. 표시를 끄면 1인칭을 유지하며 확대만 적용합니다.\n스코프 표시 중 일반 크로스헤어를 숨기고 종료 시 복원합니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "position": 2
+        },
+        {
+          "id": "iStyle:SniperScope",
+          "type": "enum",
+          "text": "스코프 스타일",
+          "help": "스코프 HUD의 스타일을 설정합니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "options": [
+              "Scope 01 · Classic Crosshair",
+              "Scope 02 · Mil-Dot",
+              "Scope 03 · Tactical Red",
+              "Scope 04 · Precision Sniper",
+              "Scope 05 · Modern Combat",
+              "Scope 06 · PSO Rangefinder"
+            ]
+          },
+          "position": 4
+        },
+        {
+          "type": "header",
+          "text": "조준점 표시",
+          "position": 6
+        },
+        {
+          "id": "fReticleOpacity:SniperScope",
+          "type": "slider",
+          "text": "조준점 불투명도",
+          "help": "스코프 조준선과 보조 눈금의 불투명도를 조절합니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 100,
+            "step": 5,
+            "formatString": "{0}%"
+          },
+          "position": 8
+        },
+        {
+          "id": "fReticleSize:SniperScope",
+          "type": "slider",
+          "text": "조준점 크기",
+          "help": "원의 시야 크기와 별개로 조준선·눈금의 크기를 조절합니다. 원의 지름과 실제 확대 배율은 바꾸지 않습니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 50,
+            "max": 200,
+            "step": 5,
+            "formatString": "{0}%"
+          },
+          "position": 10
+        },
+        {
+          "type": "header",
+          "text": "시야 및 마스킹",
+          "position": 1
+        },
+        {
+          "id": "fViewSize:SniperScope",
+          "type": "slider",
+          "text": "스코프 시야 크기",
+          "help": "화면의 짧은 축을 기준으로 원의 지름을 조절합니다. 중앙은 고정하고 외곽 마스크도 함께 조절합니다.\n스코프의 시야 확대를 설정하는 옵션이 아닙니다!!\n(1920×1080의 70%는 지름 756px입니다.)",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 40,
+            "max": 95,
+            "step": 5,
+            "formatString": "{0}%"
+          },
+          "position": 3
+        },
+        {
+          "id": "fMaskOpacity:SniperScope",
+          "type": "slider",
+          "text": "마스킹 불투명도",
+          "help": "원 바깥 검은 영역의 불투명도입니다. 0%는 투명, 100%는 검게 표시합니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 100,
+            "step": 5,
+            "formatString": "{0}%"
+          },
+          "position": 5
+        }
+      ]
+    },
+    {
+      "pageDisplayName": "정조준 감도",
+      "content": [
+        {
+          "type": "header",
+          "text": "3인칭 견착",
+          "position": 0
+        },
+        {
+          "type": "header",
+          "text": "1인칭 정조준",
+          "position": 1
+        },
+        {
+          "id": "fThirdNormal:AdsSensitivity",
+          "type": "slider",
+          "text": "3인칭 견착 감도 (4배 미만)",
+          "help": "기본값: 1.00\n3인칭 견착(3인칭 정조준) 중 마우스·패드 시점 감도에 곱하는 배율입니다. 1.00이면 그대로입니다. 현재 확대 배율이 4배 미만일 때 적용됩니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0.05,
+            "max": 2,
+            "step": 0.05,
+            "formatString": "{2}"
+          },
+          "position": 2
+        },
+        {
+          "id": "fFirstNormal:AdsSensitivity",
+          "type": "slider",
+          "text": "1인칭 정조준 감도 (4배 미만)",
+          "help": "기본값: 1.00\n1인칭 정조준과 스코프 오버레이 중 마우스·패드 시점 감도에 곱하는 배율입니다. 1.00이면 그대로입니다. 현재 확대 배율이 4배 미만일 때 적용됩니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0.05,
+            "max": 2,
+            "step": 0.05,
+            "formatString": "{2}"
+          },
+          "position": 3
+        },
+        {
+          "id": "fThirdHigh:AdsSensitivity",
+          "type": "slider",
+          "text": "3인칭 견착 감도 (4배 이상)",
+          "help": "기본값: 1.00\n3인칭 견착(3인칭 정조준) 중 마우스·패드 시점 감도에 곱하는 배율입니다. 1.00이면 그대로입니다. 현재 확대 배율이 4배 이상일 때(4배 이상 조준경 등) 적용됩니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0.05,
+            "max": 2,
+            "step": 0.05,
+            "formatString": "{2}"
+          },
+          "position": 4
+        },
+        {
+          "id": "fFirstHigh:AdsSensitivity",
+          "type": "slider",
+          "text": "1인칭 정조준 감도 (4배 이상)",
+          "help": "기본값: 1.00\n1인칭 정조준과 스코프 오버레이 중 마우스·패드 시점 감도에 곱하는 배율입니다. 1.00이면 그대로입니다. 현재 확대 배율이 4배 이상일 때(4배 이상 조준경 등) 적용됩니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0.05,
+            "max": 2,
+            "step": 0.05,
+            "formatString": "{2}"
+          },
+          "position": 5
+        },
+        {
+          "type": "header",
+          "text": "공통 시점",
+          "position": 6
+        },
+        {
+          "id": "fVerticalRatio:AdsSensitivity",
+          "type": "slider",
+          "text": "상하 감도 비율",
+          "help": "기본값: 1.00\n마우스·패드로 시점을 돌릴 때 상하 회전 속도를 좌우 회전 속도에 대한 비율로 정합니다. 1.00이면 상하와 좌우가 같은 속도입니다(일반 FPS와 같음). 0.50이면 상하가 좌우의 절반, 2.00이면 두 배입니다. 정조준 여부와 관계없이 항상 적용됩니다. 스카이림은 원래 상하가 좌우보다 느립니다(Skyrim.ini fMouseHeadingYScale 기본 0.85). 이 값은 그 차이를 반영해 계산합니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0.5,
+            "max": 2,
+            "step": 0.05,
+            "formatString": "{2}"
+          },
+          "position": 8
+        }
+      ]
+    },
+    {
+      "pageDisplayName": "부위별 데미지",
+      "content": [
+        {
+          "type": "header",
+          "text": "설정",
+          "position": 0
+        },
+        {
+          "type": "toggle",
+          "id": "bEnabled:LocationalDamage",
+          "text": "자체 부위별 피해",
+          "help": "CIF로 명중 부위를 판정하고 기존 Haze 피해에 부위 배율을 한 번 적용합니다. 기본 ON. CIF가 필요하며 ALD는 해제해야 합니다. 끄면 부위 배율만 제외하고 종족·탄종·퍽 피해는 유지합니다. 설정은 MCM 종료 후 적용됩니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "position": 2
+        },
+        {
+          "type": "text",
+          "text": "기존 피해 배율을 부위에 따라 적용",
+          "help": "CIF는 명중 부위만 판정합니다. 기존 종족·탄종·퍽·거리 감쇠 계산을 유지하며, 이 기능에는 둔화·공격 약화 등 부가 효과가 없습니다. ALD를 해제하고 CIF를 켜 두세요.",
+          "position": 4
+        },
+        {
+          "type": "header",
+          "text": "작동 상태",
+          "position": 1
+        },
+        {
+          "type": "text",
+          "text": "실제 작동 상태",
+          "help": "켜기 설정과 실제 사용 가능 상태를 구분합니다. CIF 미설치·부위 매핑 누락·ALD 잔존 시 자동으로 작동하지 않습니다. 상태 새로고침은 MCM을 닫고 다시 연 뒤 확인하세요.",
+          "valueOptions": {
+            "propertyName": "CompatALD"
+          },
+          "position": 3
+        },
+        {
+          "type": "header",
+          "text": "진단",
+          "position": 5
+        },
+        {
+          "type": "toggle",
+          "id": "bDiagnostics:LocationalDamage",
+          "text": "부위 피해 진단 기록",
+          "help": "기본 OFF. CIF 조회 시간과 최대 24개 명중 예시를 UFGNative.log에 기록합니다. 보고서 저장에서 합계·평균·최대 시간을 확인할 수 있습니다. 성능 비교가 끝나면 꺼 주세요.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "position": 7
+        },
+        {
+          "type": "toggle",
+          "id": "bHitMessages:LocationalDamage",
+          "text": "명중 부위 디버그 메시지",
+          "help": "기본 OFF. Haze HUD 표시가 켜져 있을 때 화면 왼쪽 위에 표시합니다. 일반 총기는 명중 부위·총기군·탄종·맞은 부위의 방어구 종류(중갑/경갑/의류/방어구 없음)를 표시합니다. 샷건은 한 발의 펠릿 명중을 머리 3 / 팔 2처럼 부위별로 합산하며 방어구 종류는 생략합니다. 연사·산탄의 알림 과다를 막기 위해 표시 빈도를 제한합니다. 확인 후 꺼 주세요.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "position": 9
+        }
+      ]
+    },
+    {
+      "pageDisplayName": "사격술",
+      "content": [
+        {
+          "type": "header",
+          "text": "사격술 시스템",
+          "position": 0
+        },
+        {
+          "type": "text",
+          "text": "사격술 트리 열기",
+          "help": "MCM을 닫으면 사격술 트리가 열립니다.",
+          "action": {
+            "type": "CallFunction",
+            "function": "MarksmanshipAction",
+            "params": [
+              1
+            ]
+          },
+          "position": 2
+        },
+        {
+          "type": "text",
+          "text": "사격술 레벨과 퍽 포인트 확인",
+          "help": "현재 사격술 레벨과 사용 가능한 퍽 포인트를 확인합니다.",
+          "action": {
+            "type": "CallFunction",
+            "function": "MarksmanshipAction",
+            "params": [
+              2
+            ]
+          },
+          "position": 4
+        },
+        {
+          "type": "text",
+          "text": "성장 배분 포인트와 상한 확인",
+          "help": "Static Skill Leveling (SSL)의 잔여 포인트와 사격술 배분 상한을 확인합니다.",
+          "action": {
+            "type": "CallFunction",
+            "function": "MarksmanshipAction",
+            "params": [
+              3
+            ]
+          },
+          "groupCondition": 42,
+          "position": 6
+        },
+        {
+          "type": "text",
+          "text": "성장 배분 포인트로 사격술 +1",
+          "help": "Static Skill Leveling (SSL)과 같은 포인트 및 비용 규칙으로 사격술을 올립니다.",
+          "action": {
+            "type": "CallFunction",
+            "function": "MarksmanshipAction",
+            "params": [
+              4
+            ]
+          },
+          "groupCondition": 42,
+          "position": 8
+        },
+        {
+          "type": "text",
+          "text": "사격술 퍽 초기화",
+          "help": "확인 후 사격술 퍽만 제거하고 투자한 퍽 포인트를 환불합니다. 사격술 레벨은 유지됩니다.",
+          "action": {
+            "type": "CallFunction",
+            "function": "MarksmanshipAction",
+            "params": [
+              5
+            ]
+          },
+          "position": 10
+        },
+        {
+          "type": "header",
+          "text": "사격술 추가 HUD",
+          "position": 1
+        },
+        {
+          "type": "header",
+          "text": "효과 발동 알림",
+          "position": 3
+        },
+        {
+          "type": "enum",
+          "id": "iNoticeMode:Marksmanship",
+          "text": "발동 알림 표시 위치",
+          "help": "사격술 퍽과 특수능력 알림을 표시를 설정합니다. \n화면 가운데 메세지 / 게임 기본 알림 메세지 / 둘 다 표시 / 알림 끄기",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "options": [
+              "둘 다 표시",
+              "화면 가운데 메세지",
+              "게임 기본 알림 메세지",
+              "알림 끄기"
+            ]
+          },
+          "position": 5
+        },
+        {
+          "type": "enum",
+          "id": "iOverheatStyle:Marksmanship",
+          "text": "과열 주변 표시",
+          "help": "기존 조준점 주변에 특수 능력 인디케이터 HUD를 활성화 합니다. \n선택 안함은 해당 능력의 주변 표시와 게이지만 숨기며 능력·소리는 유지합니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "options": [
+              "A · 간결한 전술형",
+              "B · 정밀한 계기판형",
+              "C · 각진 미래형",
+              "선택 안함"
+            ]
+          },
+          "position": 7
+        },
+        {
+          "type": "enum",
+          "id": "iCurtainStyle:Marksmanship",
+          "text": "커튼콜 주변 표시",
+          "help": "기존 조준점 주변에 특수 능력 인디케이터 HUD를 활성화 합니다. \n선택 안함은 해당 능력의 주변 표시와 게이지만 숨기며 능력·소리는 유지합니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "options": [
+              "A · 간결한 전술형",
+              "B · 정밀한 계기판형",
+              "C · 각진 미래형",
+              "선택 안함"
+            ]
+          },
+          "position": 9
+        },
+        {
+          "type": "enum",
+          "id": "iDeadEyeStyle:Marksmanship",
+          "text": "데드 아이 주변 표시",
+          "help": "기존 조준점 주변에 특수 능력 인디케이터 HUD를 활성화 합니다. \n선택 안함은 해당 능력의 주변 표시와 게이지만 숨기며 능력·소리는 유지합니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "options": [
+              "A · 간결한 전술형",
+              "B · 정밀한 계기판형",
+              "C · 각진 미래형",
+              "선택 안함"
+            ]
+          },
+          "position": 11
+        },
+        {
+          "type": "header",
+          "text": "화면 가운데 알림",
+          "position": 13
+        },
+        {
+          "id": "fNoticeTop:Marksmanship",
+          "type": "slider",
+          "text": "세로 위치",
+          "help": "화면 가운데 알림 줄의 세로 위치입니다. 화면 위에서부터의 비율이며 기본값은 72%입니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 5,
+            "max": 95,
+            "step": 1,
+            "formatString": "{0}%"
+          },
+          "position": 15
+        },
+        {
+          "id": "fNoticeSize:Marksmanship",
+          "type": "slider",
+          "text": "글자 크기",
+          "help": "화면 가운데 알림의 글자 크기입니다. 기본값은 18입니다. 줄이 많으면 화면 아래로 넘치지 않게 자동으로 작아집니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 10,
+            "max": 40,
+            "step": 1,
+            "formatString": "{0}"
+          },
+          "position": 17
+        },
+        {
+          "id": "bNoticePersistent:Marksmanship",
+          "type": "toggle",
+          "text": "효과 중 알림 계속 표시",
+          "help": "켜면 서서 쏴 앉아 쏴 같은 지속 효과 알림이 효과가 켜져 있는 동안 계속 보입니다. 끄면 효과가 켜질 때 2.5초만 보이고, 효과가 끝난 뒤 다시 켜지면 또 보입니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "position": 19
+        },
+        {
+          "type": "header",
+          "text": "헤이즈의 보급품",
+          "position": 12
+        },
+        {
+          "id": "iSupplyDays:Marksmanship",
+          "type": "slider",
+          "text": "정기 보급 주기",
+          "help": "헤이즈의 정기 탄약 보급 주기를 설정합니다. 게임 내 시간을 기준으로 적용되며, 보급품 수령 시 주기가 초기화됩니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 1,
+            "max": 30,
+            "step": 1,
+            "formatString": "{0}일"
+          },
+          "groupCondition": 44,
+          "groupBehavior": "disable",
+          "position": 14
+        },
+        {
+          "type": "header",
+          "text": "총기 숙련 성장",
+          "position": 16
+        },
+        {
+          "id": "fDamageGrowth:Marksmanship",
+          "type": "slider",
+          "text": "사격술 레벨당 피해 증가",
+          "help": "총기 숙련 퍽을 1랭크 이상 보유하면 사격술 레벨에 비례해 헤이즈 총기의 피해가 증가합니다. 기본값 0.2%는 사격술 100에서 피해 +20%입니다. 숙련 랭크가 올라도 이 성장분은 중복되지 않습니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0.0,
+            "max": 1.0,
+            "step": 0.05,
+            "formatString": "{2}%"
+          },
+          "groupCondition": 44,
+          "groupBehavior": "disable",
+          "position": 18
+        },
+        {
+          "type": "hiddenToggle",
+          "groupControl": 44,
+          "valueOptions": {
+            "sourceType": "PropertyValueBool",
+            "propertyName": "MarksmanshipInstalled"
+          }
+        },
+        {
+          "type": "hiddenToggle",
+          "groupControl": 42,
+          "valueOptions": {
+            "sourceType": "PropertyValueBool",
+            "propertyName": "SSLInstalled"
+          }
+        }
+      ]
+    },
+    {
+      "pageDisplayName": "소리 설정",
+      "content": [
+        {
+          "type": "header",
+          "text": "Haze 효과음 전체",
+          "position": 0
+        },
+        {
+          "id": "fEffectsVolume:Audio",
+          "type": "slider",
+          "text": "Haze 전체 효과음 음량 (대사 제외)",
+          "help": "기본값: 100%. 플레이어·NPC의 Haze 총성, 장전·볼트·탄 삽입·빈 탄창 및 사격술 효과음을 함께 조절합니다. 0%는 음소거입니다. NPC 대사 음성은 바꾸지 않습니다. 공용 게임·SkyUI·SSL 메뉴 클릭음과 바닐라 타격음은 기존 게임 음량을 따릅니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 100,
+            "step": 5,
+            "formatString": "{0}%",
+            "defaultValue": 100
+          },
+          "position": 2
+        },
+        {
+          "type": "header",
+          "text": "사격술 특수능력 사운드",
+          "position": 4
+        },
+        {
+          "type": "header",
+          "text": "특수능력 사운드",
+          "position": 6
+        },
+        {
+          "type": "slider",
+          "id": "fOverheatGain:Marksmanship",
+          "text": "과열 발동음 크기",
+          "help": "기본값 : 2.00",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 3,
+            "step": 0.05,
+            "formatString": "{2}x",
+            "defaultValue": 2
+          },
+          "position": 8
+        },
+        {
+          "type": "slider",
+          "id": "fCurtainGain:Marksmanship",
+          "text": "커튼콜 발동음 크기",
+          "help": "기본값 : 2.00",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 3,
+            "step": 0.05,
+            "formatString": "{2}x",
+            "defaultValue": 2
+          },
+          "position": 10
+        },
+        {
+          "type": "slider",
+          "id": "fDeadEyeGain:Marksmanship",
+          "text": "데드 아이 발동음 크기",
+          "help": "기본값 : 2.00",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 3,
+            "step": 0.05,
+            "formatString": "{2}x",
+            "defaultValue": 2
+          },
+          "position": 12
+        },
+        {
+          "type": "slider",
+          "id": "fFailureGain:Marksmanship",
+          "text": "공통 사용 실패음 크기",
+          "help": "기본값 : 2.00",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 3,
+            "step": 0.05,
+            "formatString": "{2}x",
+            "defaultValue": 2
+          },
+          "position": 14
+        },
+        {
+          "type": "slider",
+          "id": "fDeadEyeChargeGain:Marksmanship",
+          "text": "데드 아이 차징음 크기",
+          "help": "기본값 : 2.00",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 3,
+            "step": 0.05,
+            "formatString": "{2}x",
+            "defaultValue": 2
+          },
+          "position": 16
+        },
+        {
+          "type": "slider",
+          "id": "fDeadEyeShotGain:Marksmanship",
+          "text": "데드 아이 강화탄 발사음 크기",
+          "help": "기본값 : 2.00",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 3,
+            "step": 0.05,
+            "formatString": "{2}x",
+            "defaultValue": 2
+          },
+          "position": 18
+        },
+        {
+          "type": "slider",
+          "id": "fCurtainShotGain:Marksmanship",
+          "text": "커튼콜 마지막 탄 발사음 크기",
+          "help": "기본값 : 2.00",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 3,
+            "step": 0.05,
+            "formatString": "{2}x",
+            "defaultValue": 2
+          },
+          "position": 20
+        }
+      ]
+    },
+    {
+      "pageDisplayName": "히트마커",
+      "content": [
+        {
+          "type": "header",
+          "text": "표시",
+          "position": 0
+        },
+        {
+          "id": "bEnabled:HitMarker",
+          "text": "히트마커 표시",
+          "type": "toggle",
+          "help": "Haze 총기로 적대 대상을 맞히면 화면 가운데에 히트마커를 띄웁니다. 샷건은 한 발에 펠릿이 여러 개 맞아도 한 번만 표시합니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "position": 2
+        },
+        {
+          "id": "bKill:HitMarker",
+          "text": "적 처치 표시",
+          "type": "toggle",
+          "help": "최근 10초 안에 Haze 총으로 맞힌 적대 대상을 처치하면 해골 표시를 띄웁니다. 출혈 같은 지속 피해로 처치한 경우도 포함합니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "position": 4
+        },
+        {
+          "id": "bHeadshot:HitMarker",
+          "text": "헤드샷 표시",
+          "type": "toggle",
+          "help": "머리에 맞으면 빨간 마커를 띄웁니다. 샷건은 펠릿 하나라도 머리에 맞으면 헤드샷으로 표시합니다. 끄면 머리 명중도 일반 마커로 보입니다(치명타의 노란색은 유지). 머리 판정에는 Core Impact Framework 부위 판정이 필요합니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "position": 6
+        },
+        {
+          "id": "bScope:HitMarker",
+          "text": "저격 스코프 중 표시",
+          "type": "toggle",
+          "help": "저격 스코프 화면에서도 히트마커와 처치 표시를 띄웁니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "position": 8
+        },
+        {
+          "type": "header",
+          "text": "크기·투명도",
+          "position": 1
+        },
+        {
+          "id": "fScale:HitMarker",
+          "type": "slider",
+          "text": "히트마커 크기",
+          "help": "일반·헤드샷·치명타 히트마커의 크기입니다. 0.50~3.00배까지 조절할 수 있습니다. 저널(MCM) 메뉴를 닫으면 적용됩니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0.5,
+            "max": 3.0,
+            "step": 0.05,
+            "formatString": "{2}x"
+          },
+          "position": 3
+        },
+        {
+          "id": "fOpacity:HitMarker",
+          "type": "slider",
+          "text": "히트마커 투명도",
+          "help": "일반·헤드샷·치명타 히트마커의 불투명도입니다. 100%는 완전히 보이고, 값을 낮출수록 흐려집니다(10~100%). 저널(MCM) 메뉴를 닫으면 적용됩니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 10.0,
+            "max": 100.0,
+            "step": 5.0,
+            "formatString": "{0}%"
+          },
+          "position": 5
+        },
+        {
+          "id": "fKillScale:HitMarker",
+          "type": "slider",
+          "text": "처치 표시 크기",
+          "help": "처치 해골 표시의 크기입니다. 0.50~3.00배까지 조절할 수 있습니다. 저널(MCM) 메뉴를 닫으면 적용됩니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0.5,
+            "max": 3.0,
+            "step": 0.05,
+            "formatString": "{2}x"
+          },
+          "position": 7
+        },
+        {
+          "id": "fKillOpacity:HitMarker",
+          "type": "slider",
+          "text": "처치 표시 투명도",
+          "help": "처치 해골 표시의 불투명도입니다. 100%는 완전히 보이고, 값을 낮출수록 흐려집니다(10~100%). 저널(MCM) 메뉴를 닫으면 적용됩니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 10.0,
+            "max": 100.0,
+            "step": 5.0,
+            "formatString": "{0}%"
+          },
+          "position": 9
+        },
+        {
+          "type": "text",
+          "text": "색: 일반 스타일 색 · 헤드샷 빨강 · 치명타 노랑 · 치명타+헤드샷 빨강과 노랑",
+          "position": 11
+        },
+        {
+          "id": "iStyle:HitMarker",
+          "type": "enum",
+          "text": "히트마커 스타일",
+          "help": "기본값: 기본. 히트마커의 모양을 고릅니다. 색의 뜻은 모든 스타일이 같습니다: 일반 명중은 스타일 색, 헤드샷 빨강, 치명타 노랑, 치명타+헤드샷은 빨강에 노랑 테두리, 처치는 빨강. 처치 해골은 기본 스타일에만 있습니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "options": [
+              "기본",
+              "가는 X",
+              "모서리 괄호",
+              "안쪽 삼각형",
+              "원 + X",
+              "짧은 십자",
+              "굵은 쐐기",
+              "하늘색 윤곽 삼각형",
+              "굵은 X",
+              "X + 처치 원",
+              "초록 점선 사각형",
+              "바깥 화살촉"
+            ]
+          },
+          "position": 10
+        }
+      ]
+    },
+    {
+      "pageDisplayName": "탄피 연출",
+      "content": [
+        {
+          "type": "header",
+          "text": "탄피 배출",
+          "position": 0
+        },
+        {
+          "id": "bEnabled:Casings",
+          "text": "탄피 표시",
+          "type": "toggle",
+          "position": 2,
+          "help": "기본값: 켜짐. 루팅할 수 없는 임시 외형입니다. MCM을 닫으면 적용되며, 끄면 표시된 탄피도 정리됩니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "id": "iMaxCount:Casings",
+          "text": "최대 표시 개수",
+          "type": "slider",
+          "position": 4,
+          "help": "기본값: 12개. 초과하면 가장 오래된 탄피를 먼저 지웁니다. 연출 처리량은 초당 20개로 제한됩니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 1,
+            "max": 64,
+            "step": 1,
+            "formatString": "{0}개"
+          }
+        },
+        {
+          "id": "fLifetime:Casings",
+          "text": "탄피 유지시간",
+          "type": "slider",
+          "position": 6,
+          "help": "기본값: 10초. 발사부터 세며 일시정지 메뉴에서는 시간이 멈춥니다. 장소 이동·불러오기 시에는 일찍 정리됩니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 1,
+            "max": 30,
+            "step": 1,
+            "formatString": "{0}초"
+          }
+        },
+        {
+          "type": "header",
+          "text": "탄창 낙하",
+          "position": 1
+        },
+        {
+          "id": "bMagazineDrop:Casings",
+          "text": "떨어진 탄창 표시",
+          "type": "toggle",
+          "position": 3,
+          "help": "기본값: 켜짐. 장전할 때 빠진 탄창이 바닥에 떨어져 잠시 남습니다. 루팅할 수 없는 임시 외형입니다. 끄면 탄창은 떨어지지 않고 장전 연출만 나옵니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "id": "iMagazineMaxCount:Casings",
+          "text": "탄창 최대 표시 개수",
+          "type": "slider",
+          "position": 5,
+          "help": "기본값: 4개. 초과하면 가장 오래된 탄창을 먼저 지웁니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 1,
+            "max": 16,
+            "step": 1,
+            "formatString": "{0}개"
+          }
+        },
+        {
+          "id": "fMagazineLifetime:Casings",
+          "text": "탄창 유지시간",
+          "type": "slider",
+          "position": 7,
+          "help": "기본값: 10초. 떨어진 순간부터 세며 일시정지 메뉴에서는 시간이 멈춥니다. 장소 이동·불러오기 시에는 일찍 정리됩니다.",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 1,
+            "max": 30,
+            "step": 1,
+            "formatString": "{0}초"
+          }
+        }
+      ]
+    },
+    {
+      "pageDisplayName": "모드 상태•유지•보수",
+      "content": [
+        {
+          "type": "header",
+          "text": "목록",
+          "position": 0
+        },
+        {
+          "type": "text",
+          "text": "SmoothCam 패치",
+          "help": "플러그인과 DLL의 불러오기 상태입니다. 실제 기능 동작이나 프리셋 적용까지 확인한 결과는 아닙니다. 자세한 내용은 감지 상세 정보를 확인하세요.",
+          "valueOptions": {
+            "propertyName": "CompatSmooth"
+          },
+          "position": 2
+        },
+        {
+          "type": "text",
+          "text": "Haze IED 패치",
+          "help": "플러그인과 DLL의 불러오기 상태입니다. 실제 기능 동작이나 프리셋 적용까지 확인한 결과는 아닙니다. 자세한 내용은 감지 상세 정보를 확인하세요.",
+          "valueOptions": {
+            "propertyName": "CompatIED"
+          },
+          "position": 4
+        },
+        {
+          "type": "text",
+          "text": "Ryn 배치 패치",
+          "help": "플러그인과 DLL의 불러오기 상태입니다. 실제 기능 동작이나 프리셋 적용까지 확인한 결과는 아닙니다. 자세한 내용은 감지 상세 정보를 확인하세요.",
+          "valueOptions": {
+            "propertyName": "CompatRyn"
+          },
+          "position": 6
+        },
+        {
+          "type": "text",
+          "text": "헤이즈 외형 패치",
+          "help": "플러그인과 DLL의 불러오기 상태입니다. 실제 기능 동작이나 프리셋 적용까지 확인한 결과는 아닙니다. 자세한 내용은 감지 상세 정보를 확인하세요.",
+          "valueOptions": {
+            "propertyName": "CompatAppearance"
+          },
+          "position": 8
+        },
+        {
+          "type": "text",
+          "text": "감지 상세 정보",
+          "action": {
+            "type": "CallFunction",
+            "function": "CompatibilityDetails"
+          },
+          "position": 10
+        },
+        {
+          "type": "header",
+          "text": "진단",
+          "position": 1
+        },
+        {
+          "type": "text",
+          "text": "상태 새로고침",
+          "action": {
+            "type": "CallFunction",
+            "function": "RefreshCompatibility"
+          },
+          "position": 3
+        },
+        {
+          "type": "text",
+          "text": "Haze Arsenal 설치 상태와 진단",
+          "position": 5
+        },
+        {
+          "type": "text",
+          "text": "상태 확인 및 로그 기록",
+          "action": {
+            "type": "CallFunction",
+            "function": "ShowStatus"
+          },
+          "position": 7
+        },
+        {
+          "type": "text",
+          "text": "모드 기본 값 복원",
+          "action": {
+            "type": "CallFunction",
+            "function": "ResetDefaults"
+          },
+          "position": 9
+        },
+        {
+          "type": "text",
+          "text": "장착 총기 복구",
+          "help": "MCM을 닫으면 장착 총기를 확인합니다. 발사 처리가 끝나고 오류가 있는 경우 탄창을 0발로 복구합니다. 보유 탄약은 유지됩니다.",
+          "action": {
+            "type": "CallFunction",
+            "function": "RecoverEquippedMagazine"
+          },
+          "position": 11
+        },
+        {
+          "id": "bLogs:Diagnostics",
+          "type": "toggle",
+          "text": "진단 로그 기록",
+          "help": "기본값: 꺼짐. 켜면 문제를 찾을 때 쓰는 상세 기록을 SKSE 로그(UFGNative.log)에 남깁니다. 기록 수에 상한이 있어 로그가 계속 커지지는 않지만, 평소에는 꺼 두세요. 문제를 알릴 때만 켜고 그 상황을 다시 겪은 뒤 로그를 보내 주세요.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "position": 13
+        }
+      ]
+    }
+  ],
+  "customContent": {
+    "source": "HazeArsenal/splash.swf",
+    "x": 106,
+    "y": 6
+  }
+}

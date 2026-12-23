@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UFG Ammo HUD</title><link rel="stylesheet" href="hud.css"></head>
+<body><section id="hud" data-style="0" aria-label="탄약 상태" hidden>
+<aside id="combatNotice" role="status" aria-label="명중 알림" hidden><span id="criticalNotice" hidden>치명타!</span><span id="headshotNotice" hidden>헤드샷!</span></aside>
+<div class="heading"><span id="weapon">HK416</span></div>
+<div class="tags"><span id="tags"></span><span id="ammoName" class="caliber">일반탄</span></div>
+<div class="rounds" id="singleRounds"><strong id="loaded">0</strong><span class="divider">/</span><span id="capacity">30</span></div>
+<div id="akimboRounds" class="akimbo-rounds" hidden><span>R <strong id="loadedRight">0</strong>/<span id="capacityRight">7</span></span><span>L <strong id="loadedLeft">0</strong>/<span id="capacityLeft">7</span></span></div>
+<div id="mag" class="mag" aria-hidden="true"></div>
+<div id="magLine" class="mag-line" aria-hidden="true"><i id="magFill"></i></div>
+<div class="footer"><span class="stock">Ammo <b id="stock">0</b></span><span id="status"></span></div>
+</section>
+<svg id="arc" viewBox="-60 -60 120 120" aria-hidden="true" hidden><g id="arcTicks"></g><text id="arcCount" x="54" y="5">0</text></svg>
+<script src="hud.js"></script></body></html>

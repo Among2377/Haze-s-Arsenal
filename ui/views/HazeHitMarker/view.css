@@ -1,0 +1,15 @@
+html,body{margin:0;width:100%;height:100%;background:transparent;overflow:hidden;pointer-events:none}
+.center{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);--s:1;--o:1}
+.mk{position:absolute;left:50%;top:50%;width:calc(6.2vh * var(--s));height:calc(6.2vh * var(--s));transform:translate(-50%,-50%);opacity:0;overflow:visible}
+#kill{width:calc(8.4vh * var(--s));height:calc(8.4vh * var(--s))}
+.mk g{transform-origin:0 0}
+.w{fill:#ffffff;stroke:rgba(0,0,0,.35);stroke-width:.6}
+.r{fill:#ff2b2b;stroke:rgba(0,0,0,.35);stroke-width:.6}
+.y{fill:#ffd21f;stroke:rgba(0,0,0,.35);stroke-width:.6}
+.ystroke{stroke:#ffd21f;stroke-width:1;stroke-linejoin:round}   /* critical + headshot: headshot marker, yellow outline */
+.k{fill:#e01b1b}
+.mk.play{opacity:var(--o)}   /* MCM opacity; the keyframes fade inside it */
+.mk.play g{animation:pop .9s ease-out both}
+#kill.play g.k{animation:popkill 1.4s ease-out both}
+@keyframes pop{0%{transform:scale(1.5);opacity:0}12%{transform:scale(1);opacity:1}70%{opacity:1}100%{transform:scale(.95);opacity:0}}
+@keyframes popkill{0%{transform:scale(.4);opacity:0}15%{transform:scale(1.15);opacity:1}25%{transform:scale(1)}80%{opacity:1}100%{opacity:0}}

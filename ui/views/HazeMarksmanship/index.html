@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>Haze 사격술</title><link rel="stylesheet" href="skill.css"></head>
+<body>
+<section id="curtain" class="power-reticle" hidden aria-label="커튼콜 잔여 탄환">
+  <div class="frame" aria-hidden="true"></div>
+  <div class="power-caption"><span id="curtain-name">커튼콜</span> <span id="curtain-rounds">4</span><span class="total">/4</span></div>
+  <div class="duration"><div class="caption"><span>남은 시간</span><span id="curtain-seconds">0.0초</span></div><div class="track"><div id="curtain-fill" class="time-fill"></div></div></div>
+</section>
+<section id="overheat" class="power-reticle" hidden aria-label="과열 지속시간">
+  <div class="frame" aria-hidden="true"></div>
+  <div class="duration"><div class="caption"><span>과열</span><span id="seconds">0.0초</span></div><div class="track"><div id="duration-fill"></div></div></div>
+</section>
+<section id="deadeye" class="power-reticle" hidden aria-label="데드 아이 활성 상태">
+  <div class="frame" aria-hidden="true"></div>
+  <div id="charge" aria-label="데드 아이 차징"><div class="caption"><span>데드 아이</span><span id="deadeye-seconds">0.0초</span></div><div class="caption charge-label"><span>충전</span><span id="percent">0%</span></div><div class="track"><div id="fill"></div></div><div id="hint">정조준을 2초 유지해 충전</div></div>
+</section><div id="notice" hidden role="status"></div><script src="skill.js"></script></body></html>

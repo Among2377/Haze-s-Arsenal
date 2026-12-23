@@ -1,0 +1,190 @@
+/* Haze weapon modification window. Dark, low-chrome workbench in the
+   style of modern shooter attachment screens; white line icons match the in-game
+   inventory icons. */
+:root{
+  --bg:rgba(7,9,11,.94);
+  --panel:rgba(18,21,24,.92);
+  --panel-2:rgba(26,30,34,.95);
+  --line:rgba(255,255,255,.10);
+  --line-strong:rgba(255,255,255,.28);
+  --text:#e9ecee;
+  --muted:#8e979e;
+  --faint:#4d555b;
+  --accent:#f2b544;
+  --ok:#7fd18b;
+  --bad:#e36b5d;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+#stats-scroll.previewing .delta{color:#7fd4ff}
+#stats-scroll.previewing #stats-note{color:#7fd4ff}
+html,body{width:100%;height:100%;background:transparent;color:var(--text);
+  font-family:"Malgun Gothic","Segoe UI",sans-serif;font-size:15px;-webkit-user-select:none;user-select:none;overflow:hidden}
+.hidden{display:none!important}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+#root{position:fixed;inset:0;display:grid;grid-template-columns:330px 1fr;gap:18px;padding:34px 40px;
+  background:radial-gradient(ellipse at 60% 45%,rgba(40,46,52,.55),transparent 65%),var(--bg)}
+
+/* ---- inventory ---- */
+#inventory{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);min-height:0}
+#inventory header{padding:18px 18px 12px;border-bottom:1px solid var(--line)}
+.eyebrow{display:block;font-size:11px;letter-spacing:.24em;color:var(--muted)}
+#inventory h2{font-size:20px;font-weight:600;margin-top:4px}
+#parts{list-style:none;overflow-y:auto;flex:1;padding:8px}
+#parts li{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;padding:10px;margin-bottom:6px;
+  background:var(--panel-2);border:1px solid var(--line);cursor:grab;transition:border-color .12s,background .12s}
+#parts li:hover{border-color:var(--line-strong)}
+#parts li.no{opacity:.38;cursor:not-allowed}
+#parts li.dragging{opacity:.5;border-color:var(--accent)}
+.icon{width:52px;height:52px;display:grid;place-items:center;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.icon svg{width:38px;height:38px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pname{font-weight:600;font-size:15px}
+.pdesc{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.35}
+.pwhy{font-size:12px;color:var(--bad);margin-top:3px}
+.count{font-size:13px;color:var(--muted);align-self:start}
+.empty{padding:28px 18px;color:var(--muted);text-align:center}
+.hint{padding:12px 16px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);line-height:1.5}
+
+/* ---- stage ---- */
+#stage{position:relative;display:flex;flex-direction:column;min-width:0;background:linear-gradient(180deg,rgba(14,16,18,.6),rgba(10,12,14,.85));
+  border:1px solid var(--line)}
+#topbar{display:flex;align-items:center;gap:16px;padding:18px 22px;border-bottom:1px solid var(--line)}
+#title{position:relative;display:flex;align-items:center;gap:12px;flex:1;min-width:0}
+.badge{display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0 8px;border:2px solid var(--line-strong);
+  font-weight:700;font-size:16px}
+.badge.on{border-color:var(--accent);color:var(--accent)}
+#gun-name{font-size:24px;font-weight:700;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left;max-width:100%}
+#gun-name:hover{color:#fff}
+.caret{font-size:14px;margin-left:8px;color:var(--muted)}
+#guns{position:absolute;top:46px;left:46px;z-index:5;list-style:none;min-width:360px;max-height:420px;overflow-y:auto;
+  background:#111417;border:1px solid var(--line-strong);box-shadow:0 18px 40px rgba(0,0,0,.6)}
+#guns li{padding:11px 14px;border-bottom:1px solid var(--line);cursor:pointer}
+#guns li:hover{background:rgba(255,255,255,.06)}
+#guns li.on{color:var(--accent)}
+#ammo{display:flex;align-items:baseline;gap:10px;white-space:nowrap}
+#ammo-name{font-size:13px;color:var(--muted);margin-right:6px}
+#loaded{font-size:30px;font-weight:700}
+#ammo .bar{display:inline-block;width:3px;height:22px;background:var(--text);transform:translateY(3px)}
+#stock{font-size:17px;color:var(--muted)}
+#upgrade{padding:8px 14px;border:1px solid var(--accent);color:var(--accent);font-weight:600;white-space:nowrap;max-width:43%;overflow:hidden;text-overflow:ellipsis;flex-shrink:0}
+#upgrade:hover{background:rgba(242,181,68,.12)}
+#upgrade.off{border-color:var(--line);color:var(--faint);cursor:not-allowed}
+/* 개조 초기화 next to the tier button; confirmation box over the window */
+#reset-mods{padding:8px 14px;border:1px solid var(--line-strong);color:var(--text);white-space:nowrap;flex-shrink:0}
+#reset-mods:hover{background:rgba(255,255,255,.06)}
+#reset-mods.off{border-color:var(--line);color:var(--faint);cursor:not-allowed}
+#reset-mods.off:hover{background:none}
+#confirm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);z-index:20}
+#confirm.hidden{display:none}
+#confirm .box{max-width:520px;padding:22px 24px;background:#111417;border:1px solid var(--line-strong);box-shadow:0 18px 40px rgba(0,0,0,.6)}
+#confirm h3{font-size:18px;font-weight:600;margin:0 0 12px}
+#confirm p{margin:0 0 10px;font-size:15px;color:var(--text)}
+#confirm p.sub{font-size:13px;color:var(--muted);line-height:1.5}
+#confirm .row{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
+#confirm button{padding:8px 18px;border:1px solid var(--line-strong);color:var(--text)}
+#confirm #confirm-yes{border-color:var(--accent);color:var(--accent);font-weight:600}
+#confirm button:hover{background:rgba(255,255,255,.06)}
+#close{width:38px;height:38px;border:1px solid var(--line);font-size:16px;color:var(--muted)}
+#close:hover{color:#fff;border-color:var(--line-strong)}
+
+#bench{position:relative;flex:1;min-height:0}
+#spec-panel{position:absolute;left:16px;top:18px;bottom:18px;width:calc(30% - 30px);min-width:135px;max-width:390px;
+  display:flex;flex-direction:column;background:rgba(13,17,20,.7);border:1px solid var(--line)}
+#spec-panel header{flex-shrink:0;padding:13px 12px;border-bottom:1px solid var(--line-strong)}
+#stats-class{font-size:16px;font-weight:600;color:var(--text)}
+#stats-scroll{overflow-y:auto;overflow-x:hidden;min-height:0;padding:0 12px 12px}
+#spec-panel table{width:100%;table-layout:auto;border-collapse:collapse;font-size:12px;line-height:1.5}
+/* one line per row; the panel is sized for it (fitLayout). */
+#spec-panel th,#spec-panel td{padding:9px 0;border-bottom:1px solid var(--line);vertical-align:top;white-space:nowrap}
+#spec-panel th{width:auto;text-align:left;font-weight:400;color:var(--muted);padding-right:10px}
+#spec-panel td{width:auto;text-align:right;color:var(--text);font-variant-numeric:tabular-nums}
+#spec-panel td .delta{color:var(--accent);font-size:.92em}
+#spec-panel td.empty-value{text-align:center;color:var(--muted)}
+#stats-effects{margin-top:14px;padding-top:10px;border-top:1px solid var(--line-strong)}
+#stats-effects h4{margin:0 0 8px;font-size:12px;font-weight:600;color:var(--text)}
+.effect-group{padding:6px 0;border-bottom:1px solid var(--line)}
+.effect-source{font-size:12px;color:var(--accent);margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.effect-item{display:flex;justify-content:space-between;gap:10px;font-size:12px;line-height:1.6;color:var(--muted);white-space:nowrap}
+.effect-item span:last-child{color:var(--text);font-variant-numeric:tabular-nums}
+.effect-none{font-size:12px;color:var(--faint)}
+.preview-changes{margin-top:8px}   /* the hovered option's changes */
+.preview-change{font-size:13px;line-height:1.55;color:var(--text)}
+.preview-change.look{color:#7fd4ff;font-weight:600}
+#stats-note{margin-top:12px;font-size:11px;line-height:1.5;color:var(--muted);white-space:pre-line}
+/* All attachment coordinates use the same 800 x 400 plane as the class outline.
+   JavaScript fits that plane to the available area; no per-frame layout polling. */
+#weapon-layout{position:absolute;left:28%;top:18%;width:68%;height:60%;--slot-size:72px;--slot-icon-size:46px;--slot-label-size:12px}
+/* Rasterized from the same approved inventory vectors at2048x2048.
+   PNG bakes SVG transforms, masks and fill rules before Ultralight renders it. */
+#silhouette{position:absolute;left:30%;top:10%;width:40%;height:80%;pointer-events:none;display:block}
+#slot-links{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:rgba(255,255,255,.2);stroke-width:1;pointer-events:none}
+#slot-links .off{opacity:.22}
+#slot-links circle{fill:rgba(255,255,255,.45);stroke:none}
+.slot{position:absolute;width:var(--slot-size);height:var(--slot-size);display:grid;place-items:center;
+  border:2px dashed var(--line-strong);transform:translate(-50%,-50%);
+  background:rgba(17,21,24,.94);transition:border-color .12s,background .12s,transform .12s}
+.slot::after{content:attr(data-label);position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);
+  width:160%;text-align:center;font-size:var(--slot-label-size);color:var(--muted);line-height:1.4;letter-spacing:.03em}
+.slot.filled{border-width:5px;border-style:solid;border-color:rgba(255,255,255,.75);background:rgba(32,37,42,.96);cursor:pointer}
+.slot.filled::after{color:var(--text)}
+.slot.off{opacity:.22;border-style:dotted}
+.slot.target{border-color:var(--ok);background:rgba(127,209,139,.10);transform:translate(-50%,-50%) scale(1.05)}
+.slot.reject{border-color:var(--bad)}
+.slot svg{width:var(--slot-icon-size);height:var(--slot-icon-size);fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.slot:not(.filled) svg{stroke:var(--faint)}
+/* Positions follow the selected artwork; revolver is a pistol visual subtype. */
+
+#detail{min-height:58px;padding:14px 22px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+#detail b{color:var(--text);font-weight:600;margin-right:10px}
+#toast{position:absolute;left:50%;bottom:84px;transform:translateX(-50%);padding:10px 18px;background:#1b1f23;
+  border:1px solid var(--bad);color:#ffd9d4;font-size:14px}
+
+/* Keep the inventory and title usable on a 1280 x 720 game window as well. */
+@media(max-width:1400px){
+ #root{grid-template-columns:250px 1fr;gap:14px;padding:24px}
+ #gun-name{font-size:21px}
+ #topbar{gap:12px;padding:14px 16px}
+ #ammo{gap:7px}#ammo-name{font-size:11px;margin-right:0}
+ #upgrade,#reset-mods{font-size:13px;padding:7px 10px}
+}
+@media(max-height:800px){
+ #root{padding-top:18px;padding-bottom:18px}
+ #inventory header{padding:13px 16px 10px}
+ #parts li{padding:8px;gap:9px}
+ #detail{min-height:50px;padding:12px 16px;font-size:13px}
+}
+@media(max-width:1100px){
+ #root{grid-template-columns:220px 1fr;gap:12px;padding-left:16px;padding-right:16px}
+ #gun-name{font-size:18px}#topbar{gap:9px;padding:12px}
+ #ammo-name{display:none}.badge{min-width:28px;height:28px;font-size:14px}
+ #loaded{font-size:24px}#stock{font-size:14px}#close{width:30px;height:30px}
+ #upgrade,#reset-mods{font-size:12px;padding:6px 8px}#title{gap:8px}
+ #spec-panel header{padding:10px 8px}#stats-class{font-size:14px}
+ #stats-scroll{padding:0 8px 10px}#spec-panel table{font-size:11px}
+ #spec-panel th,#spec-panel td{white-space:normal}.effect-item{font-size:11px}
+}
+
+
+/* P5a-2: FO4-style positions */
+/* a pack gun shows its gun-class artwork at the top (same PNG, scaled down only - never up) and the
+   position cards below it. */
+#weapon-layout.ext #silhouette{left:38.5%;top:0;width:23%;height:46%}   /* square on the 800x400 plane, like 40% x 80% */
+#weapon-layout.ext #ext-panel{top:48%}
+#ext-panel{position:absolute;left:4%;right:4%;top:6%;bottom:6%;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;align-content:start;overflow:auto}
+#ext-panel.hidden,.slot.hidden,#slot-links.hidden{display:none}
+.ext-pos{background:rgba(20,24,28,.82);border:1px solid rgba(255,255,255,.16);border-radius:6px;padding:8px 10px;cursor:pointer}
+.ext-pos.on{border-color:#d9b36c}.ext-pos.filled .ext-look{color:#e8e1d2}
+.ext-name{font-size:12px;opacity:.75}.ext-look{font-size:14px;margin:2px 0;color:#9aa0a6}.ext-kit{font-size:11px;opacity:.65}
+#parts li.on{outline:1px solid #d9b36c}
+
+/* approved proposal 3: cyan default stripe, gold equipped marker. */
+#parts li.ext-default,.ext-pos.ext-default{border-left:4px solid #84c6d2;background:rgba(132,198,210,.07)}
+#parts li.ext-default .pname,.ext-pos.ext-default .ext-look{color:#b5e3eb}
+.ext-pos.ext-blocked{opacity:.45;filter:grayscale(1)}   /* MODBLOCK */
+li.ext-locked{opacity:.45;filter:grayscale(1);cursor:not-allowed}   /* needs another part first / blocked */
+.ext-default-tag{display:block;color:#84c6d2;font-size:11px;line-height:1.5;letter-spacing:.5px}
+#parts li .ext-status{font-size:12px;color:#929ca3;white-space:nowrap}
+#parts li.on .ext-status{color:#e3bd6e;font-weight:600}
+#parts li.ext-free:not(.on) .ext-status,.ext-pos.ext-free .ext-kit{color:#b7ced3}
+#parts li.ext-default.on{outline:1px solid #d9b36c}
+#parts-hint .ext-default-tag{display:inline}

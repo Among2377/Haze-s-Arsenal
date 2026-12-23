@@ -1,0 +1,13 @@
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent;pointer-events:none;user-select:none}
+[hidden]{display:none!important}.center{position:absolute;left:50%;top:50%;transform-origin:center center}
+#crosshair{width:var(--reticle-size,342px);height:var(--reticle-size,342px);transform:translate(-50%,-50%);filter:drop-shadow(0 0 1px #000)}
+.reticle{display:block;shape-rendering:geometricPrecision;width:100%;height:100%;overflow:hidden;fill:var(--reticle-color,rgba(255,255,255,.94));stroke:none}
+.reticle>g{display:none}#crosshair[data-style="0"] .s0,#crosshair[data-style="1"] .s1,#crosshair[data-style="2"] .s2,#crosshair[data-style="3"] .s3,#crosshair[data-style="4"] .s4,#crosshair[data-style="5"] .s5,#crosshair[data-style="6"] .s6,#crosshair[data-style="7"] .s7,#crosshair[data-style="8"] .s8,#crosshair[data-style="9"] .s9,#crosshair[data-style="10"] .s10,#crosshair[data-style="11"] .s11,#crosshair[data-style="12"] .s12,#crosshair[data-style="13"] .s13{display:inline}
+.outline{fill:none;stroke:var(--reticle-color,rgba(255,255,255,.94));stroke-width:2}.fine{fill:none;stroke:var(--reticle-color,rgba(255,255,255,.94));stroke-width:1}
+#action{width:100px;height:100px;transform:translate(-50%,-50%) scale(var(--action-scale,1));filter:drop-shadow(0 0 1px #000)}
+#action svg{width:100%;height:100%;fill:none;stroke:white;stroke-width:1.8}.track{stroke:#101417;stroke-opacity:.65;stroke-width:2.5}.progress{stroke-dasharray:1000;stroke-dashoffset:1000}
+#action .extra,#action .marks{display:none}#action[data-style="2"] .marks{display:inline}#action[data-style="2"] .progress,#action[data-style="2"] .track{mask:url(#segments)}
+#action[data-style="3"] .extra{display:inline;stroke-width:.6;stroke-opacity:.65}#action[data-style="3"] .track{stroke-width:1}#action[data-style="3"] .progress{stroke-width:1.2}
+/* Use the original paths at 1x and zero gap. Other sizes need individual anchors. */
+.reticle .spread-geometry,.reticle .dot-spread-ring,#crosshair[data-split="1"] .zero-geometry{display:none}
+#crosshair[data-split="1"] .spread-geometry,#crosshair[data-spread="1"] .dot-spread-ring{display:inline}

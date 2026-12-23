@@ -1,0 +1,93 @@
+{
+  "schema": "haze-data-text-en-1",
+  "note": "Data files the DLL or other frameworks display. weapon_mods: PART names (field 7) and DESC text of HazeWeaponMods.txt; every other field and line is copied unchanged. descriptions: Description Framework lines as number skeletons (skeleton.py) of the rendered Korean payload; ids, plugin names and line order are kept. csf: Custom Skills Framework display fields. dear_diary: SkyUI config display values.",
+  "weapon_mods": {
+    "names": {
+      "대용량 탄창(AR)": "Extended Magazine (AR)",
+      "대용량 탄창(SMG)": "Extended Magazine (SMG)",
+      "대용량 탄창(DMR)": "Extended Magazine (DMR)",
+      "대용량 탄창(SR)": "Extended Magazine (SR)",
+      "대용량 탄창(HG)": "Extended Magazine (HG)",
+      "대용량 탄창(SG)": "Extended Magazine (SG)",
+      "대용량 탄창(MG)": "Extended Magazine (MG)",
+      "초크": "Choke",
+      "덕빌": "Duckbill",
+      "소염기": "Flash Hider",
+      "보정기": "Compensator",
+      "샤프 슈터 배럴": "Sharpshooter Barrel",
+      "강선 강화 배럴": "Reinforced Rifling Barrel",
+      "버스트 배럴": "Burst Barrel",
+      "전술 개머리판": "Tactical Stock",
+      "경량 개머리판": "Lightweight Stock",
+      "하부 튜브 연장": "Magazine Tube Extension",
+      "소음기": "Suppressor",
+      "소음기(SR)": "Suppressor (SR)",
+      "홀로그래픽 사이트": "Holographic Sight",
+      "리플렉스 사이트": "Reflex Sight",
+      "EOTech 사이트": "EOTech Sight",
+      "에임포인트 사이트": "Aimpoint Sight",
+      "ACOG 조준경": "ACOG Scope",
+      "저격용 스코프(1)": "Sniper Scope (1)",
+      "저격용 스코프(2)": "Sniper Scope (2)",
+      "PSO 스코프": "PSO Scope",
+      "스피드 로더": "Speed Loader",
+      "쇼크 업소버": "Shock Absorber",
+      "중량 개머리판": "Heavy Stock",
+      "헤비 배럴": "Heavy Barrel"
+    },
+    "descriptions": {
+      "기동성이 증가하지만, 반동 제어가 어려워집니다.": "Improves mobility but makes recoil harder to control.",
+      "단발 사격 시 안정성을 더해줍니다.": "Adds stability to single shots.",
+      "데미지가 증가하지만, 총기가 불안정 해집니다.": "Increases damage but makes the gun less stable.",
+      "반동 제어가 쉬워지지만, 무거워집니다.": "Makes recoil easier to control but adds weight.",
+      "반동 제어가 약간 쉬워집니다.": "Makes recoil slightly easier to control.",
+      "반동과 탄퍼짐을 감소시킵니다.": "Reduces recoil and spread.",
+      "반동과 탄퍼짐을 소폭 감소시킵니다.": "Slightly reduces recoil and spread.",
+      "빠른 조준을 돕는 광학 조준기를 부착합니다. 정조준 시 탄퍼짐이 감소하고 확대 배율이 조금 늘어나지만 이동 속도가 소폭 감소합니다.": "Mounts an optic for faster aiming. Reduces spread and slightly increases magnification while aiming down sights, but slightly lowers movement speed.",
+      "사격 시 다루기 쉬워지지만, 무거워집니다.": "Easier to handle when firing, but heavier.",
+      "산탄의 탄퍼짐이 감소합니다.": "Tightens the pellet spread.",
+      "산탄의 확산이 수직 감소 및 수평 증가시킵니다.": "Narrows the pellet spread vertically and widens it horizontally.",
+      "샷건의 장탄수가 증가합니다.": "Increases shotgun capacity.",
+      "연사력이 증가하지만, 데미지가 감소합니다.": "Increases fire rate but reduces damage.",
+      "장탄수가 증가합니다.": "Increases magazine capacity.",
+      "정확도를 증가하지만, 연사력이 감소합니다.": "Increases accuracy but reduces fire rate.",
+      "총성을 줄여 적에게 들킬 위험을 낮춥니다. 저격소총은 피해 감소가 작지만 이동 속도가 조금 더 감소합니다.": "Quiets the gunshot so enemies are less likely to notice you. On sniper rifles the damage loss is smaller, but movement speed drops a little more.",
+      "총성을 줄여 적에게 들킬 위험을 낮춥니다. 탄속 저하로 피해가 감소합니다.": "Quiets the gunshot so enemies are less likely to notice you. Lower bullet velocity reduces damage.",
+      "총알을 다 쓴 리볼버의 재장전 시간을 대폭 줄입니다.": "Greatly shortens the reload of an empty revolver."
+    }
+  },
+  "descriptions": {
+    "분류: 돌격소총": "Class: Assault Rifle",
+    "사용 탄환: 돌격소총 탄약": "Ammo: Assault Rifle Ammo",
+    "분류: 기관단총": "Class: SMG",
+    "사용 탄환: 기관단총 탄약": "Ammo: SMG Ammo",
+    "분류: 볼트액션 저격소총": "Class: Bolt-Action Sniper Rifle",
+    "사용 탄환: 저격소총 탄약": "Ammo: Sniper Rifle Ammo",
+    "분류: 권총": "Class: Pistol",
+    "사용 탄환: 권총 탄약": "Ammo: Pistol Ammo",
+    "분류: 지정사수소총": "Class: DMR",
+    "사용 탄환: 지정사수소총 탄약": "Ammo: DMR Ammo",
+    "분류: 권총 (리볼버)": "Class: Pistol (Revolver)",
+    "분류: 샷건 (자동연발)": "Class: Shotgun (Automatic)",
+    "사용 탄환: 산탄": "Ammo: Shotgun Shells",
+    "장전 방식: 탄창 교체": "Reload: Detachable magazine",
+    "분류: 샷건 (펌프식)": "Class: Shotgun (Pump-Action)",
+    "분류: 샷건 (레버액션)": "Class: Shotgun (Lever-Action)",
+    "장전 방식: 한 발씩 장전": "Reload: One shell at a time",
+    "분류: 샷건 (중절식)": "Class: Shotgun (Break-Action)",
+    "분류: 기관총 (돌격소총 계열)": "Class: Machine Gun (Assault Rifle class)",
+    "분류: 권총 (아킴보)": "Class: Pistol (Akimbo)",
+    "정조준: 불가": "Aim down sights: No"
+  },
+  "csf": {
+    "name": {
+      "사격술": "Marksmanship"
+    },
+    "description": {
+      "헤이즈 총기를 위한 독립적인 사격술. 총기 숙련 퍽을 1랭크 이상 배우면 사격술 레벨에 비례해 헤이즈 총기의 피해가 증가합니다(기본 레벨당 0.2%, MCM에서 조절).": "Marksmanship skill for Haze guns, separate from Archery. With at least one rank of Gun Mastery, Haze gun damage grows with your Marksmanship level (0.2% per level by default, adjustable in the MCM)."
+    }
+  },
+  "dear_diary": {
+    "'subTypeDisplay': '탄약'": "'subTypeDisplay': 'Ammo'"
+  }
+}

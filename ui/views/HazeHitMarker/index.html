@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Haze 히트마커</title><link rel="stylesheet" href="view.css"></head><body>
+<!-- user-approved draft shapes; plain polygons and an even-odd skull (no SVG mask/use, for Ultralight) -->
+<div id="marker" class="center" hidden>
+<svg id="hit" class="mk" viewBox="-32 -32 64 64"><g class="w"><polygon points="8,0 15,-1.7 23,0 15,1.7" transform="rotate(45)"/><polygon points="8,0 15,-1.7 23,0 15,1.7" transform="rotate(135)"/><polygon points="8,0 15,-1.7 23,0 15,1.7" transform="rotate(225)"/><polygon points="8,0 15,-1.7 23,0 15,1.7" transform="rotate(315)"/></g></svg>
+<svg id="head" class="mk" viewBox="-32 -32 64 64"><g class="r"><polygon points="8,0 16,-2 26,0 16,2" transform="rotate(45)"/><polygon points="8,0 16,-2 26,0 16,2" transform="rotate(135)"/><polygon points="8,0 16,-2 26,0 16,2" transform="rotate(225)"/><polygon points="8,0 16,-2 26,0 16,2" transform="rotate(315)"/></g></svg>
+<svg id="crit" class="mk" viewBox="-32 -32 64 64"><g class="y"><polygon points="8,0 16,-2 26,0 16,2" transform="rotate(45)"/><polygon points="8,0 16,-2 26,0 16,2" transform="rotate(135)"/><polygon points="8,0 16,-2 26,0 16,2" transform="rotate(225)"/><polygon points="8,0 16,-2 26,0 16,2" transform="rotate(315)"/></g></svg>
+<svg id="crithead" class="mk" viewBox="-32 -32 64 64"><g class="r ystroke"><polygon points="8,0 16,-2 26,0 16,2" transform="rotate(45)"/><polygon points="8,0 16,-2 26,0 16,2" transform="rotate(135)"/><polygon points="8,0 16,-2 26,0 16,2" transform="rotate(225)"/><polygon points="8,0 16,-2 26,0 16,2" transform="rotate(315)"/></g></svg>
+<svg id="kill" class="mk" viewBox="-32 -32 64 64"><g class="k"><polygon points="12,0 20,-2.2 31,0 20,2.2" transform="rotate(45)"/><polygon points="12,0 20,-2.2 31,0 20,2.2" transform="rotate(135)"/><polygon points="12,0 20,-2.2 31,0 20,2.2" transform="rotate(225)"/><polygon points="12,0 20,-2.2 31,0 20,2.2" transform="rotate(315)"/><path fill-rule="evenodd" d="M-13,-3 C-13,-17 13,-17 13,-3 L11,5 L6,7 L6,13 L-6,13 L-6,7 L-11,5 Z M-10,-4 L-3,-1.5 L-4,3.5 L-9.5,2.5 Z M10,-4 L3,-1.5 L4,3.5 L9.5,2.5 Z M0,3 L2,7 L-2,7 Z M-2.9,9 L-1.5,9 L-1.5,13 L-2.9,13 Z M1.5,9 L2.9,9 L2.9,13 L1.5,13 Z"/></g></svg>
+</div>
+<script src="view.js"></script></body></html>

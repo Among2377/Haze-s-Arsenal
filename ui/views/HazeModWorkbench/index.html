@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haze 총기 개조</title>
+<link rel="stylesheet" href="view.css">
+</head>
+<body>
+<div id="root" class="hidden">
+  <aside id="inventory">
+    <header>
+      <span class="eyebrow">INVENTORY</span>
+      <h2>장착할 부품</h2>
+    </header>
+    <ul id="parts"></ul>
+    <p id="parts-empty" class="empty">장착할 수 있는 부품이 없습니다<br>헤이즈 상인에게서 부위별 개조 키트를 사세요</p>
+    <footer id="parts-hint" class="hint">부위 개조 키트 1개로 그 부위의 부품 하나를 장착합니다. 부품을 끌어서 칸에 놓거나 두 번 클릭하면 장착합니다.<br>칸을 두 번 클릭하면 해제합니다(키트는 돌려받습니다).</footer>
+  </aside>
+
+  <main id="stage">
+    <div id="topbar">
+      <div id="title">
+        <span id="mods" class="badge">0</span>
+        <button id="gun-name" type="button" aria-haspopup="listbox">총기를 선택하세요<span class="caret">▾</span></button>
+        <ul id="guns" class="hidden" role="listbox"></ul>
+      </div>
+      <button id="upgrade" type="button" class="hidden"></button>
+      <button id="reset-mods" type="button" class="hidden">개조 초기화</button>
+      <div id="ammo">
+        <span id="ammo-name"></span>
+        <span id="loaded">0</span><span class="bar"></span><span id="stock">0</span>
+      </div>
+      <button id="close" type="button" aria-label="닫기">✕</button>
+    </div>
+
+    <div id="bench">
+      <section id="spec-panel" aria-label="총기 사양">
+        <header><h3 id="stats-class">총기 사양</h3></header>
+        <div id="stats-scroll">
+          <table><tbody id="stats-body"></tbody></table>
+          <div id="stats-effects" class="hidden"><h4>적용 중인 추가 효과</h4><div id="effects-body"></div></div>
+          <p id="stats-note" class="hidden"></p>
+        </div>
+      </section>
+      <div id="weapon-layout">
+        <svg id="slot-links" viewBox="0 0 800 400" aria-hidden="true"></svg>
+        <img id="silhouette" class="hidden" alt="" aria-hidden="true" draggable="false" width="2048" height="2048">
+        <div class="slot" data-slot="mount"></div>
+        <div class="slot" data-slot="muzzle"></div>
+        <div class="slot" data-slot="barrel"></div>
+        <div class="slot" data-slot="magazine"></div>
+        <div class="slot" data-slot="stock"></div>
+      </div>
+    </div>
+
+    <div id="detail"></div>
+    <div id="toast" class="hidden"></div>
+    <div id="confirm" class="hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+      <div class="box">
+        <h3 id="confirm-title">개조 초기화</h3>
+        <p>장착된 부품을 모두 해제하고 총을 기본 상태로 되돌립니다.</p>
+        <p class="sub">본편 부품은 부품 아이템으로, 키트를 쓴 자리는 키트로 돌려받습니다(무료 자리는 돌려받는 것이 없습니다). 도색·리시버·사격 방식과 레이저·라이트·접이·조준경 설정도 기본으로 돌아갑니다. 강화 단계는 유지되며, 장전된 탄은 비워집니다.</p>
+        <div class="row"><button id="confirm-yes" type="button">초기화</button><button id="confirm-no" type="button">취소</button></div>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="view.js"></script>
+</body>
+</html>
