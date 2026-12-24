@@ -43,5 +43,7 @@ earlier internal name.
 - Code written for this mod (C++, Papyrus, UI, build files): [MIT](LICENSE).
 - Third-party code keeps its own licence: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The compiled DLLs link CommonLibSSE-NG
   (GPL-3.0-or-later), so **a distributed DLL is covered by the GPL** and must come with its source.
+- The modified `wheeler.dll` of the optional Perfected Wheeler module is GPL-3.0-only and not part of this repository:
+  [source download](https://github.com/Among2377/Haze-s-Arsenal/releases/tag/wheeler-compat-1.3.9-source).
 - Plugins and assets of the Nexus release are not in this repository. You may make and publish patches and add-ons for them;
   you may not re-upload the originals. See [ASSET_PERMISSIONS.md](ASSET_PERMISSIONS.md).

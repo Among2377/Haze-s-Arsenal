@@ -25,4 +25,5 @@
 
 - 이 모드를 위해 작성한 코드(C++, Papyrus, UI, 빌드 파일): [MIT](LICENSE)
 - 외부 코드는 각자의 라이선스를 따릅니다: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). 빌드한 DLL에는 CommonLibSSE-NG(GPL-3.0-or-later)가 들어가므로 **DLL을 배포할 때는 GPL이 적용되며 소스를 함께 제공해야 합니다.**
+- 선택 설치 항목인 Perfected Wheeler 호환 모듈의 수정판 `wheeler.dll`은 GPL-3.0-only이며 이 저장소에 포함되지 않습니다: [소스 내려받기](https://github.com/Among2377/Haze-s-Arsenal/releases/tag/wheeler-compat-1.3.9-source)
 - 넥서스 배포본의 플러그인과 자산은 이 저장소에 없습니다. 패치와 애드온 제작·배포는 자유이고, 원본 재배포는 금지합니다: [ASSET_PERMISSIONS.md](ASSET_PERMISSIONS.md)
