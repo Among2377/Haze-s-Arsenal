@@ -10,6 +10,7 @@
 | 하려는 일 | 문서 |
 |---|---|
 | 코드 없이 내 총기 추가 | [docs/GUN_PACKS_KO.md](docs/GUN_PACKS_KO.md), [예제 팩](examples/gun_pack/HazePack_Example.txt) |
+| 본편 총의 총구·조준선 값 복사 | [docs/BASE_GUN_DATA.md](docs/BASE_GUN_DATA.md) (영어) |
 | 총기 팩 형식의 줄 찾아보기 | [docs/GUN_PACK_RECORDS.md](docs/GUN_PACK_RECORDS.md) (영어) |
 | 수치·번역·호환 패치 제작 | [docs/PATCHING.md](docs/PATCHING.md) (영어) |
 | FormID, 키워드, 전역 변수 찾기 | [docs/FORMS.md](docs/FORMS.md) (영어) |

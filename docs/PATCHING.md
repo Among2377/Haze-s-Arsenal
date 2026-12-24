@@ -37,4 +37,5 @@ Never ship `Data/MCM/Settings/Haze_Arsenal.ini`: it is the player's own file.
 
 A weapon that behaves exactly like a core gun needs no text file. Give it the keyword `HazeGun_Managed` (`003400`) and exactly one
 `HazeBase_...` keyword of the core gun, with the same weapon type. In version 1.2.1 it still needs its own animation sets, as
-described in [GUN_PACKS.md](GUN_PACKS.md). For different values use a gun pack.
+described in [GUN_PACKS.md](GUN_PACKS.md). It also has no muzzle
+position or first-person sight line, so a gun pack is the better choice for most guns.

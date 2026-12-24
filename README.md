@@ -11,6 +11,7 @@ is not an installable mod.
 | Goal | Read |
 |---|---|
 | Add my own gun without writing code | [docs/GUN_PACKS.md](docs/GUN_PACKS.md) and the [example pack](examples/gun_pack/HazePack_Example.txt) |
+| Copy the muzzle and sight data of a core gun | [docs/BASE_GUN_DATA.md](docs/BASE_GUN_DATA.md) |
 | Look up a record of the gun pack format | [docs/GUN_PACK_RECORDS.md](docs/GUN_PACK_RECORDS.md) |
 | Make a balance, translation or compatibility patch | [docs/PATCHING.md](docs/PATCHING.md) |
 | Find form IDs, keywords and globals | [docs/FORMS.md](docs/FORMS.md) |

@@ -14,6 +14,9 @@ base. A weapon record and one `GUN` line are enough to register a gun; you then 
 added gun does not get the reload, aiming and holding animations of its base. Your pack needs its own sets for the weapon (step 3).
 The same is true for a gun changed with `REPLACE`.
 
+The muzzle position, the first-person sight line and the resting pose are not taken from the base either. If your gun keeps the base
+gun's model, copy the ready-made lines from [BASE_GUN_DATA.md](BASE_GUN_DATA.md).
+
 ## 1. Make the plugin
 
 1. In xEdit or the Creation Kit, make a plugin with `Haze_Arsenal.esp` as a master.
@@ -21,6 +24,9 @@ The same is true for a gun changed with `REPLACE`.
    use another model.
 3. Change the editor ID, name, damage, weight and model. Keep the crossbow weapon type (another type is
    refused) and the keywords copied from the base: perks, ammunition checks and shared animation sets read them.
+
+Some core models contain sights and other parts that Haze hides on the core gun until they are installed. On an added gun these parts
+always show; use a model without them if you do not want them.
 
 Use your own model or one you have permission for. To reuse a core model, point at its path; do not copy the file into your mod.
 
@@ -56,11 +62,11 @@ Damage comes from the weapon record, not from this file.
 |---|---|
 | Different recoil, spread, zoom, projectile speed | `STAT` |
 | Sale by the Haze merchant, tier, price | `SHOP` |
-| The base gun's parts and upgrades (same attachment points only) | `MODS` |
+| The base gun's parts and upgrades (same attachment points only). | `MODS` |
 | Your own upgrade targets per tier | `TIER` |
 | Damage falloff over distance | `FALLOFF` |
 | Reload and bolt timing of your own animations | `TIME`, `CLIP`, `CHAMBER` |
-| Muzzle flash position | `MUZZLE` |
+| Muzzle flash position (without it the flash is not at the muzzle) | `MUZZLE` |
 | Your own fire and reload sounds | `SOUND`, `CUE` |
 | Shotgun pellets and shell loading | `SHOTGUN`, `FEED` |
 | Sight line for aiming down sights | `SIGHTLINE`, `SIGHTEYE` |
