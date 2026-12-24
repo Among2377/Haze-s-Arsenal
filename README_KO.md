@@ -5,6 +5,15 @@
 
 모드 본체(플러그인, 모델, 텍스처, 소리, 동작, 설치 파일)는 [넥서스 모드](https://www.nexusmods.com/skyrimspecialedition/mods/197797)에서 받으세요. 이 저장소에는 게임 자산이 없으며, 그대로 설치할 수 있는 모드가 아닙니다.
 
+## 내 총기를 추가하려면
+
+**[docs/GUN_PACKS_KO.md](docs/GUN_PACKS_KO.md)부터 읽으세요.** 코드 없이 플러그인과 텍스트 파일 하나로 총기를 추가하는 방법을 단계별로 설명합니다. 진행하면서 아래 파일을 함께 참고하세요.
+
+1. [예제 팩](examples/gun_pack/HazePack_Example.txt): 복사해서 고쳐 쓰는 작은 팩 파일
+2. [docs/FORMS.md](docs/FORMS.md)(영어): 기반으로 삼을 본편 총의 FormID
+3. [docs/BASE_GUN_DATA.md](docs/BASE_GUN_DATA.md)(영어): 본편 총별 총구 위치와 조준선 값. 본편 총의 모델을 그대로 쓸 때 복사합니다. 새 모델을 쓴다면 값을 직접 재야 합니다.
+4. [docs/GUN_PACK_RECORDS.md](docs/GUN_PACK_RECORDS.md)(영어): 팩 파일에 쓸 수 있는 모든 줄
+
 ## 하려는 일에 맞는 문서
 
 | 하려는 일 | 문서 |

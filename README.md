@@ -6,6 +6,17 @@ This repository matches version **1.2.1**. [한국어 안내](README_KO.md)
 The mod itself (plugins, models, textures, sounds, animations, installer) is on [Nexus Mods](https://www.nexusmods.com/skyrimspecialedition/mods/197797). This repository has no game assets and
 is not an installable mod.
 
+## Adding your own gun
+
+**Start with [docs/GUN_PACKS.md](docs/GUN_PACKS.md).** It explains step by step how to add a gun with a plugin and one text file, without
+writing code. Use the other files along the way:
+
+1. [Example pack](examples/gun_pack/HazePack_Example.txt): a small pack file to copy and edit.
+2. [docs/FORMS.md](docs/FORMS.md): form ID of the core gun you use as the base.
+3. [docs/BASE_GUN_DATA.md](docs/BASE_GUN_DATA.md): muzzle position and sight line of each core gun, ready to copy if your gun keeps that
+   gun's model. With your own model, measure your own values.
+4. [docs/GUN_PACK_RECORDS.md](docs/GUN_PACK_RECORDS.md): every line a pack file can have.
+
 ## I want to...
 
 | Goal | Read |
